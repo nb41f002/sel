@@ -1,1565 +1,308 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>真實之眼—看到自己的心：中年級SEL圍圈實作與分析 (第一組)</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google 字型：Noto Sans TC & Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome 圖標 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <style>
-        body {
-            font-family: 'Noto Sans TC', 'Poppins', sans-serif;
-            background-color: #0b0c10;
-            overflow: hidden;
-            user-select: none;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>情緒小客人｜真實之眼－看到自己的心（第一組）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{ --paper:#FFF6EC; --ink:#43352B; --ink-soft:#8a7766; --line:#ffe0c2; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ -webkit-tap-highlight-color:transparent; }
+body{
+  font-family:'Noto Sans TC','Baloo 2',system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--ink); min-height:100vh; line-height:1.5;
+  background:
+    radial-gradient(120% 90% at 12% 0%, #FFF9F2 0%, transparent 55%),
+    radial-gradient(120% 90% at 100% 100%, #FFE3CF 0%, transparent 55%),
+    linear-gradient(180deg,#FFF6EC 0%, #FFEFE0 100%);
+  background-attachment:fixed;
+}
+.baloo{ font-family:'Baloo 2',cursive; }
+img{ display:block; max-width:100%; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+.pop{ transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s; }
+.pop:hover{ transform:translateY(-5px) scale(1.02); }
+.pop:active{ transform:translateY(-1px) scale(.99); }
+@keyframes guestIn{ from{opacity:0; transform:translateY(22px) scale(.92);} to{opacity:1; transform:none;} }
+.guest-in{ animation:guestIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(-4deg);} 50%{ transform:translateY(-9px) rotate(4deg);} }
+.floaty{ animation:floaty 4s ease-in-out infinite; }
+@keyframes doorOpen{ from{opacity:0; transform:translateY(36px) scale(.95);} to{opacity:1; transform:none;} }
+.door{ animation:doorOpen .34s cubic-bezier(.34,1.4,.64,1) both; }
+@media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 
-        /* 16:9 黃金比例投影片容器 */
-        .slide-container {
-            width: 1280px;
-            height: 720px;
-            background: #fffdf9;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            border-radius: 24px;
-            position: relative;
-            overflow: hidden;
-            transform-origin: center center;
-            transition: transform 0.2s ease-out;
-        }
+.wrap{ max-width:1040px; margin:0 auto; padding:0 18px; }
+header.bar{ position:sticky; top:0; z-index:30; backdrop-filter:blur(8px); background:rgba(255,246,236,.82); border-bottom:2px solid var(--line); }
+.bar-in{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; }
+.brand{ display:flex; align-items:center; gap:11px; min-width:0; }
+.logo{ width:46px; height:46px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:24px; color:#fff; flex:none; box-shadow:0 8px 18px rgba(244,128,60,.35); background:linear-gradient(135deg,#fb7185,#fb923c); }
+.brand h1{ font-size:22px; font-weight:900; letter-spacing:.5px; }
+.brand p{ font-size:12px; font-weight:700; color:var(--ink-soft); }
+.tools{ display:flex; gap:8px; flex:none; }
+.tbtn{ display:inline-flex; align-items:center; gap:6px; background:#fff; border:2px solid #ffd9b8; font-weight:800; font-size:14px; padding:8px 14px; border-radius:16px; box-shadow:0 2px 0 #ffe7d2; }
+.tbtn.orange{ color:#c2410c; } .tbtn.rose{ color:#e11d48; }
 
-        /* 投影片切換動效 */
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
-            transform: translateX(30px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 45px 65px;
-        }
+main{ padding:26px 0 90px; }
+.ask{ text-align:center; margin-bottom:26px; }
+.pill{ display:inline-block; font-family:'Baloo 2'; font-weight:700; font-size:13px; color:#f97316; background:rgba(255,255,255,.7); border:2px solid var(--line); border-radius:999px; padding:4px 16px; margin-bottom:12px; }
+.ask h2{ font-size:clamp(24px,5.2vw,40px); font-weight:900; line-height:1.28; }
+.ask h2 .hl{ color:#f43f5e; }
+.ask .sub{ margin-top:12px; font-size:clamp(14px,2.4vw,17px); font-weight:700; color:var(--ink-soft); }
 
-        .slide.active {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateX(0);
-        }
+.filter{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:9px; margin-bottom:30px; }
+.zone-btn{ padding:10px 16px; border-radius:16px; font-weight:800; font-size:15px; border:2px solid var(--line); background:#fff; box-shadow:0 2px 0 #ffe7d2; }
 
-        /* 漸層文字與邊界標示 */
-        .gradient-text {
-            background: linear-gradient(135deg, #ef233c 0%, #2b2d42 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+.grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+@media(min-width:760px){ .grid{ grid-template-columns:repeat(4,1fr); gap:18px; } }
+.tile{ display:block; width:100%; text-align:left; background:#fff; border-radius:26px; overflow:hidden; border:3px solid #eee; box-shadow:0 10px 24px rgba(120,80,40,.10); }
+.tile .pic{ position:relative; aspect-ratio:4/3; overflow:hidden; }
+.tile .pic img{ width:100%; height:100%; object-fit:cover; }
+.tile .pic .emo{ position:absolute; top:8px; left:8px; font-size:26px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+.tile .label{ display:flex; align-items:center; justify-content:space-between; gap:6px; padding:11px 13px; }
+.tile .nm{ font-size:24px; font-weight:900; line-height:1; }
+.tile .ms{ font-size:12px; font-weight:700; color:var(--ink-soft); margin-top:5px; }
+.tile .go{ flex:none; width:32px; height:32px; border-radius:50%; color:#fff; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 8px rgba(0,0,0,.18); }
 
-        /* 左側大綱抽屜 */
-        .drawer-transition {
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+footer{ text-align:center; padding-bottom:30px; font-size:12px; font-weight:700; color:var(--ink-soft); }
+footer p+p{ margin-top:4px; opacity:.8; }
 
-        /* 溫馨圓角卡片與陰影 */
-        .card-shadow {
-            box-shadow: 0 10px 30px -5px rgba(43, 45, 66, 0.06);
-            border: 1px solid rgba(43, 45, 66, 0.04);
-        }
+.modal{ position:fixed; inset:0; z-index:40; background:rgba(67,53,43,.55); backdrop-filter:blur(3px); overflow-y:auto; display:none; }
+.modal.show{ display:block; }
+.modal-in{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:14px; }
+@media(min-width:640px){ .modal-in{ align-items:center; padding:24px; } }
+.card{ width:100%; max-width:440px; background:#fff; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 30px 60px rgba(0,0,0,.35); }
+.xbtn{ position:absolute; top:12px; right:12px; z-index:5; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.92); box-shadow:0 4px 12px rgba(0,0,0,.18); font-size:20px; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; }
+.card .hero{ position:relative; }
+.card .hero img{ width:100%; aspect-ratio:16/10; object-fit:cover; }
+.card .hero .fade{ position:absolute; inset-inline:0; bottom:0; height:96px; }
+.card .pad{ padding:0 22px 22px; margin-top:-26px; position:relative; }
+.card .head{ display:flex; align-items:flex-end; gap:12px; }
+.card .head .nm{ font-size:clamp(46px,12vw,60px); font-weight:900; line-height:.95; }
+.card .head .ms{ padding-bottom:7px; font-size:14px; font-weight:700; color:var(--ink-soft); }
+.sec-t{ font-weight:900; font-size:17px; margin:16px 0 9px; }
+.chips{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+.chip{ background:#fff; border-radius:18px; padding:13px 6px; text-align:center; box-shadow:0 4px 12px rgba(120,80,40,.08); }
+.chip .e{ font-size:30px; line-height:1; }
+.chip .t{ font-size:13px; font-weight:800; margin-top:6px; line-height:1.25; }
+.tipbox{ margin-top:16px; background:#fff; border-radius:18px; padding:15px 16px; box-shadow:0 4px 12px rgba(120,80,40,.08); border-left:6px solid; }
+.tipbox .l{ font-weight:900; font-size:16px; margin-bottom:4px; }
+.tipbox .x{ font-size:15px; font-weight:700; line-height:1.65; }
+.speakbox{ margin-top:16px; background:rgba(255,255,255,.7); border-radius:18px; padding:15px 16px; border:2px dashed; }
+.speakbox .l{ font-weight:900; font-size:16px; margin-bottom:8px; }
+.speakbox .s{ font-size:16px; font-weight:800; line-height:2.1; }
+.blank{ border-bottom:5px dotted currentColor; min-width:90px; display:inline-block; vertical-align:bottom; }
+.bigbtn{ margin-top:16px; width:100%; color:#fff; font-weight:900; font-size:16px; padding:14px; border-radius:18px; box-shadow:0 8px 18px rgba(0,0,0,.18); display:flex; align-items:center; justify-content:center; gap:8px; }
 
-        /* 縮放外框防溢出 */
-        .outer-wrapper {
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle, #1a1c23 0%, #0d0e12 100%);
-        }
+.proj{ position:fixed; inset:0; z-index:50; background:#2a211b; color:#fff; overflow-y:auto; display:none; }
+.proj.show{ display:block; }
+.proj-x{ position:fixed; top:16px; right:16px; z-index:10; width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.15); font-size:22px; display:flex; align-items:center; justify-content:center; }
+.proj-in{ min-height:100%; display:flex; align-items:center; justify-content:center; padding:24px 24px 90px; }
+.proj-nav{ position:fixed; bottom:18px; left:50%; transform:translateX(-50%); display:flex; gap:10px; z-index:10; }
+.proj-nav button{ background:rgba(255,255,255,.15); border-radius:18px; padding:13px 22px; font-weight:900; font-size:16px; color:#fff; }
+.proj .pimg{ width:100%; max-width:660px; margin:0 auto; border-radius:26px; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+.proj .pname{ font-size:clamp(54px,10vw,108px); font-weight:900; line-height:1; }
+.proj .pchips{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:22px; }
+.proj .pchips span{ background:rgba(255,255,255,.12); border-radius:18px; padding:12px 20px; font-size:clamp(18px,3vw,26px); font-weight:800; }
+.proj .ptip{ margin-top:22px; font-size:clamp(18px,3vw,26px); font-weight:800; background:rgba(255,255,255,.1); border-radius:18px; padding:16px 24px; display:inline-block; }
 
-        /* 暖身圖片 16:9 比例框 */
-        .warmup-image-frame {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-            overflow: hidden;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            background-color: #f1f5f9;
-        }
-
-        /* 漸層動效背景 */
-        @keyframes gradientPulse {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .fallback-gradient {
-            background-size: 200% 200%;
-            animation: gradientPulse 6s ease infinite;
-        }
-
-        /* 滾動條美化 */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.05);
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(43, 45, 66, 0.2);
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(239, 35, 60, 0.5);
-        }
-    </style>
+#print-sheet{ display:none; }
+@media print{
+  @page{ size:A4 portrait; margin:9mm; }
+  body{ background:#fff !important; }
+  .screen-only{ display:none !important; }
+  #print-sheet{ display:block !important; }
+  .pcard{ break-inside:avoid; page-break-inside:avoid; }
+}
+</style>
 </head>
-<body class="antialiased select-none">
+<body>
 
-    <div class="outer-wrapper" id="swipe-zone">
-        
-        <!-- ================= 懸浮全局計時器 (可自由拖曳、置中微型版) ================= -->
-        <!-- 注意：移到投影片外層，這樣拖曳時的滑鼠座標才不會受畫面縮放(scale)影響 -->
-        <div id="floating-timer" class="fixed z-50 bg-slate-900/95 backdrop-blur-md border border-slate-700 p-2.5 rounded-2xl shadow-xl flex flex-col items-center gap-1.5 cursor-move transition-shadow hover:shadow-rose-900/40 group" style="top: 15px; left: 50%; transform: translateX(-50%); touch-action: none;">
-            <!-- 拖曳提示把手 (美觀設計) -->
-            <div class="w-8 h-1 bg-slate-600 rounded-full opacity-50 mb-0.5 group-hover:opacity-100 transition-opacity"></div>
-            
-            <div class="text-[9px] uppercase font-black tracking-widest text-rose-400 flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
-                <i class="fa-solid fa-stopwatch animate-pulse"></i> 圍圈時間
-            </div>
-            <!-- 加了 pointer-events-none 避免拖曳時點到文字 -->
-            <div class="text-3xl font-mono text-white font-extrabold tracking-widest leading-none my-0.5 pointer-events-none" id="timer-display">45:00</div>
-            
-            <div class="flex justify-center gap-1.5 w-full mt-0.5">
-                <button onclick="toggleTimer()" id="btn-timer-toggle" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px] py-1.5 rounded-lg transition-all shadow-md active:scale-95"><i class="fa-solid fa-play mr-1"></i> 開始</button>
-                <button onclick="resetTimer()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-[10px] px-2.5 py-1.5 rounded-lg transition-all shadow-md active:scale-95"><i class="fa-solid fa-rotate-right"></i></button>
-            </div>
-        </div>
-
-        <!-- 左側抽屜大綱導覽 (點擊左上角漢堡選單滑出) -->
-        <div id="drawer" class="fixed top-0 left-0 h-full w-80 bg-slate-900 text-slate-100 z-50 drawer-transition -translate-x-full shadow-2xl p-6 flex flex-col justify-between">
-            <div>
-                <div class="flex justify-between items-center mb-8 pb-4 border-b border-slate-800">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-eye text-rose-500 text-2xl animate-pulse"></i>
-                        <span class="font-black text-base tracking-widest uppercase">真實之眼大綱</span>
-                    </div>
-                    <button onclick="toggleDrawer()" class="text-slate-400 hover:text-white transition-all text-xl">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-                
-                <!-- 投影片索引清單 -->
-                <nav class="space-y-2 overflow-y-auto max-h-[500px] pr-2" id="drawer-nav">
-                    <!-- 透過 JS 動態寫入大綱清單 -->
-                </nav>
-            </div>
-            
-            <div class="text-xs text-slate-500 border-t border-slate-800 pt-4 flex justify-between items-center">
-                <span>南臺科大・人際關係與溝通</span>
-                <span class="font-bold text-rose-500">第一組 💖</span>
-            </div>
-        </div>
-
-        <!-- 16:9 黃金比例投影片主畫布 -->
-        <div class="slide-container" id="slide-deck">
-
-            <!-- ================= SLIDE 1: 封面投影片 ================= -->
-            <div class="slide active" id="slide-1">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-rose-500 tracking-wider"></span>
-                    <span class="text-sm text-slate-400 font-medium"><i class="fa-regular fa-calendar-days"></i> 實作日期：115 年 6 月 10 日</span>
-                </div>
-                
-                <div class="my-auto space-y-6 text-left">
-                    <div class="inline-block px-4 py-1.5 bg-rose-50 text-rose-600 rounded-full text-sm font-bold tracking-wide">
-                        方案三：中高年級・辨識情緒需求與同理心練習
-                    </div>
-                    <h1 class="text-6xl font-black text-slate-800 tracking-tight leading-tight">
-                        真實之眼—看到自己的心：<br>
-                        <span class="gradient-text">中年級 SEL 圍圈實作與分析</span>
-                    </h1>
-                    <p class="text-slate-500 text-lg max-w-3xl font-light leading-relaxed">
-                        我們透過「真實之眼」情境圖片引導，降低孩子在人際互動中的主觀誤解；並搭建語句發言鷹架，讓中年級學生能安心、誠實地面對心中的憤怒噴火龍。
-                    </p>
-                </div>
-
-                <div class="flex justify-between items-center border-t border-slate-100 pt-6">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-full bg-rose-500 flex items-center justify-center text-white text-xl shadow-lg shadow-rose-100">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <div>
-                            <p class="text-sm font-bold text-slate-800">南臺科技大學師資培育中心 — 第一組</p>
-                            <p class="text-xs text-slate-400">組員：沛妤、容辰、依玲、錦庭、嫣庭、宜慧</p>
-                        </div>
-                    </div>
-                    <div class="text-xs text-slate-400">
-                        點擊右下角 <kbd class="px-2 py-1 bg-slate-100 rounded border">鍵盤 →</kbd> 開始簡報
-                    </div>
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 2: 什麼是圍圈 ================= -->
-            <div class="slide" id="slide-2">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-quote-left"></i> 概念奠基</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto grid grid-cols-12 gap-8 items-stretch">
-                    <div class="col-span-7 flex flex-col justify-between">
-                        <div class="space-y-4">
-                            <h2 class="text-4xl font-extrabold text-slate-800">當我們「圍」在一起：讓每個人都被看見</h2>
-                            <p class="text-base text-slate-600 leading-relaxed font-light">
-                                圍圈文化（Circle Practice）不只是把座位排成圓形，而是一種修復式正義與社會情緒學習（SEL）的互動模式。我們打破傳統「老師在上、學生在下」的講台高度，建立平等、包容的安全防禦網。
-                            </p>
-                        </div>
-                        <div class="p-5 bg-amber-50/60 rounded-2xl border border-amber-100/80 space-y-3 mt-4">
-                            <p class="text-sm font-bold text-amber-800 flex items-center gap-1.5"><i class="fa-regular fa-lightbulb"></i> 為什麼要選擇圍圈？</p>
-                            <ul class="text-sm text-slate-600 space-y-2.5 list-none">
-                                <li class="flex items-start gap-2">
-                                    <span class="text-rose-500 font-bold mt-0.5">✦</span>
-                                    <span><strong>打破高度差：</strong> 老師與孩子一同席地而坐，傳遞安全與平等訊號。</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="text-rose-500 font-bold mt-0.5">✦</span>
-                                    <span><strong>發言權具象化：</strong> 手拿「發言小貓玩偶」者才說話，他人積極傾聽。</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="text-rose-500 font-bold mt-0.5">✦</span>
-                                    <span><strong>無評價空間：</strong> 不評判、不糾正，只是溫暖地摘要並接住情緒。</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    <div class="col-span-5 flex justify-center">
-                        <div class="w-full bg-gradient-to-br from-rose-500 to-amber-500 p-8 rounded-3xl text-white shadow-xl flex flex-col justify-start gap-6 h-full min-h-[320px]">
-                            <div class="text-7xl"><i class="fa-solid fa-people-group"></i></div>
-                            <div class="space-y-4">
-                                <h4 class="text-3xl font-black tracking-wide">「圍在一起」的關鍵：</h4>
-                                <p class="text-lg text-white/95 leading-relaxed font-bold">
-                                    不是為了解決特定的學科問題，而是營造一種「當你說話時，全世界都在溫柔聽你說」的班級互信文化。
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4">
-                    參考資料：宏達文教基金會《當我們「圍」在一起—讓每個人都被聆聽與看見》
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 3: 學習目標 ================= -->
-            <div class="slide" id="slide-3">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-bullseye"></i> 課堂指標</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto space-y-6 mt-10">
-                    <h2 class="text-4xl font-extrabold text-slate-800 text-center">中年級方案三：四大學習目標</h2>
-                    <p class="text-sm text-slate-400 text-center -mt-4">專為國小三、四年級學生設計的社會情緒發展關鍵能力</p>
-                    
-                    <div class="grid grid-cols-4 gap-4">
-                        <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col justify-between h-56 border-t-4 border-rose-500">
-                            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center text-xl font-bold">1</div>
-                            <h4 class="font-bold text-slate-800 text-base">能說出情緒</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed font-light">能利用「真實之眼」圖片觀察，說出1種具體的情緒名稱，並能使用完整的句子進行對齊與描述。</p>
-                        </div>
-                        <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col justify-between h-56 border-t-4 border-amber-500">
-                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold">2</div>
-                            <h4 class="font-bold text-slate-800 text-base">能理解情緒</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed font-light">理解任何不舒服的情緒（如生氣、委屈）都只是生命的「過客」——它會入住，也終究會退房。</p>
-                        </div>
-                        <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col justify-between h-56 border-t-4 border-sky-500">
-                            <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-xl font-bold">3</div>
-                            <h4 class="font-bold text-slate-800 text-base">練習非評判表達</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed font-light">在面對人際衝突時，練習用安全「不帶刺」的語言表達個人需求，而不是使用攻擊性的詞彙評判、公審他人。</p>
-                        </div>
-                        <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col justify-between h-56 border-t-4 border-emerald-500">
-                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold">4</div>
-                            <h4 class="font-bold text-slate-800 text-base">建立同理心連結</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed font-light">在圈子中認真諦聽他人的分享，練習設身處地理解同儕的心理狀態，降低班級內不必要的人際誤會。</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4">
-                    對應 SEL 核心：自我覺察（Self-Awareness）與他人關係連結（Relationship Skills）
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 4: 三大入場規則 ================= -->
-            <div class="slide" id="slide-4">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-gavel"></i> 入門契約</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto space-y-6 mt-10">
-                    <h2 class="text-4xl font-extrabold text-slate-800 text-center">進入圍圈：三大安全契約</h2>
-                    <p class="text-sm text-slate-400 text-center -mt-4">引導者引領全班共同建立的課堂心理防禦牆</p>
-
-                    <div class="grid grid-cols-3 gap-6">
-                        <div class="bg-white p-7 rounded-2xl card-shadow border border-slate-100 text-center space-y-4 relative overflow-hidden group">
-                            <div class="absolute top-0 left-0 w-full h-1.5 bg-rose-500"></div>
-                            <div class="w-14 h-14 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-2xl mx-auto">
-                                <i class="fa-solid fa-handshake"></i>
-                            </div>
-                            <h4 class="font-extrabold text-slate-800 text-lg">1. 有問必有答 (安全沉默)</h4>
-                            <p class="text-sm text-slate-500 leading-relaxed font-light">
-                                每個人都是圈子的主體。但如果一時半刻還沒想好答案，<strong>允許選擇「Pass」</strong>，先把發言小貓玩偶傳給下一位，等想好時再傳回來。
-                            </p>
-                        </div>
-                        <div class="bg-white p-7 rounded-2xl card-shadow border border-slate-100 text-center space-y-4 relative overflow-hidden">
-                            <div class="absolute top-0 left-0 w-full h-1.5 bg-amber-500"></div>
-                            <div class="w-14 h-14 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mx-auto">
-                                <i class="fa-solid fa-circle-check"></i>
-                            </div>
-                            <h4 class="font-extrabold text-slate-800 text-lg">2. 用完整的句子回答</h4>
-                            <p class="text-sm text-slate-500 leading-relaxed font-light">
-                                顧慮到中年級孩子，我們鼓勵將想法完整包裝在句子裡說出來，不使用隨便的敷衍，重整大腦情緒迴路。
-                            </p>
-                        </div>
-                        <div class="bg-white p-7 rounded-2xl card-shadow border border-slate-100 text-center space-y-4 relative overflow-hidden">
-                            <div class="absolute top-0 left-0 w-full h-1.5 bg-emerald-500"></div>
-                            <div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
-                                <i class="fa-solid fa-volume-high"></i>
-                            </div>
-                            <h4 class="font-extrabold text-slate-800 text-lg">3. 用聽得到的音量說話</h4>
-                            <p class="text-sm text-slate-500 leading-relaxed font-light">
-                                這是對聆聽者的最高尊重。發言時聲音要能平穩傳達到對面，讓圈子裡的每一位師生都能專注、清晰地接收到妳的分享。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4">
-                    核心精神：建立心理安全感（Psychological Safety）而非追求完美標準
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 5: 圍圈活動流程 ================= -->
-            <div class="slide" id="slide-5">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-business-time"></i> 圍圈活動流程 (45分鐘)</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto w-full mt-10">
-                    <!-- 左側流程：3x2 網格，滿版呈現 -->
-                    <div class="grid grid-cols-3 gap-6 w-full">
-                        <!-- 階段 1 -->
-                        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm h-36">
-                            <span class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-sm font-black text-slate-700 shrink-0">1</span>
-                            <div class="space-y-1.5">
-                                <h4 class="text-base font-bold text-slate-800">入圈與規則 (3 分鐘)</h4>
-                                <p class="text-sm text-slate-500 leading-relaxed font-medium">建立安全契約：有問必答(可PASS)、使用完整句子、聽得到的音量。</p>
-                            </div>
-                        </div>
-                        <!-- 階段 2 -->
-                        <div class="flex items-start gap-4 p-5 bg-rose-50/50 rounded-2xl border border-rose-100 shadow-sm h-36">
-                            <span class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-sm font-black text-rose-700 shrink-0">2</span>
-                            <div class="space-y-1.5">
-                                <h4 class="text-base font-bold text-rose-800">暖身活動 (5 分鐘)</h4>
-                                <p class="text-sm text-rose-700/80 leading-relaxed font-medium">沛妤、容辰 / 嫣庭帶領「情緒大偵探：觀察身體線索」，搶答情境圖片中被隱藏的情緒。</p>
-                            </div>
-                        </div>
-                        <!-- 階段 3 -->
-                        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm h-36">
-                            <span class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-sm font-black text-slate-700 shrink-0">3</span>
-                            <div class="space-y-1.5">
-                                <h4 class="text-base font-bold text-slate-800">主題圍圈 (15-20 分鐘)</h4>
-                                <p class="text-sm text-slate-500 leading-relaxed font-medium">利用線上的情緒卡結合發言鷹架句型，表達「這個禮拜最能代表你的卡片」。</p>
-                            </div>
-                        </div>
-                        <!-- 階段 4 -->
-                        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm h-36">
-                            <span class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-sm font-black text-slate-700 shrink-0">4</span>
-                            <div class="space-y-1.5">
-                                <h4 class="text-base font-bold text-slate-800">收束 Check-out (5 分鐘)</h4>
-                                <p class="text-sm text-slate-500 leading-relaxed font-medium">統一使用出場券發言鷹架：「我今天帶走的是________。」凝聚集體感受。</p>
-                            </div>
-                        </div>
-                        <!-- 階段 5 -->
-                        <div class="flex items-start gap-4 p-5 bg-amber-50/50 rounded-2xl border border-amber-100 shadow-sm h-36">
-                            <span class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-sm font-black text-amber-700 shrink-0">5</span>
-                            <div class="space-y-1.5">
-                                <h4 class="text-base font-bold text-amber-800">外圈回饋 (5-8 分鐘)</h4>
-                                <p class="text-sm text-amber-700/80 leading-relaxed font-medium">宜慧記錄，外圈準教師觀察組分享「觀察學習單」上的具體發現與反思。</p>
-                            </div>
-                        </div>
-                        <!-- 階段 6 -->
-                        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm h-36">
-                            <span class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-sm font-black text-slate-700 shrink-0">6</span>
-                            <div class="space-y-1.5">
-                                <h4 class="text-base font-bold text-slate-800">教師回饋 (5 分鐘)</h4>
-                                <p class="text-sm text-slate-500 leading-relaxed font-medium">針對圍圈提問品質、教師姿態、鷹架設計及安全氛圍營造進行總講評。</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4 flex justify-between">
-                    <span>* 外圈任務：準教師視角觀察提問品質、教師姿態、安全感營造</span>
-                    <span class="font-bold text-rose-500">第一組實作方案三</span>
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 6: 暖身活動：情緒大偵探 ================= -->
-            <div class="slide" id="slide-6">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-magnifying-glass text-rose-500"></i> 起點：暖身與情緒大偵探（觀察身體線索）</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto grid grid-cols-12 gap-5 items-stretch h-[450px]">
-                    <!-- 左側情境高亮按鈕 -->
-                    <div class="col-span-4 flex flex-col gap-2.5 max-h-[440px] overflow-y-auto pr-1">
-                        <button onclick="switchWarmUp(1)" id="btn-warmup-1" class="warmup-btn text-left p-3 rounded-xl border-l-4 border-2 transition-all bg-white border-l-red-500 border-rose-500 flex items-center gap-3 shadow-md">
-                            <div class="w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center text-red-600 font-black text-sm shrink-0">Q1</div>
-                            <div class="flex-grow min-w-0">
-                                <span class="block text-sm font-extrabold text-slate-800 truncate">下課的意外 (怒)</span>
-                                <span class="block text-[10px] text-slate-400 font-medium">嫣庭示範建立標準</span>
-                            </div>
-                        </button>
-                        <button onclick="switchWarmUp(2)" id="btn-warmup-2" class="warmup-btn text-left p-3 rounded-xl border-l-4 border transition-all bg-white border-l-sky-400 border-slate-100 hover:border-slate-300 flex items-center gap-3 shadow-sm">
-                            <div class="w-9 h-9 rounded-lg bg-sky-50 flex items-center justify-center text-sky-600 font-black text-sm shrink-0">Q2</div>
-                            <div class="flex-grow min-w-0">
-                                <span class="block text-sm font-extrabold text-slate-800 truncate">打掃被笑事件 (委)</span>
-                                <span class="block text-[10px] text-slate-400 font-medium">同學挑戰 1</span>
-                            </div>
-                        </button>
-                        <button onclick="switchWarmUp(3)" id="btn-warmup-3" class="warmup-btn text-left p-3 rounded-xl border-l-4 border transition-all bg-white border-l-purple-500 border-slate-100 hover:border-slate-300 flex items-center gap-3 shadow-sm">
-                            <div class="w-9 h-9 rounded-lg bg-purple-50 flex items-center justify-center text-purple-600 font-black text-sm shrink-0">Q3</div>
-                            <div class="flex-grow min-w-0">
-                                <span class="block text-sm font-extrabold text-slate-800 truncate">體育分組落單 (驚)</span>
-                                <span class="block text-[10px] text-slate-400 font-medium">同學挑戰 2</span>
-                            </div>
-                        </button>
-                        <button onclick="switchWarmUp(4)" id="btn-warmup-4" class="warmup-btn text-left p-3 rounded-xl border-l-4 border transition-all bg-white border-l-orange-500 border-slate-100 hover:border-slate-300 flex items-center gap-3 shadow-sm">
-                            <div class="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600 font-black text-sm shrink-0">Q4</div>
-                            <div class="flex-grow min-w-0">
-                                <span class="block text-sm font-extrabold text-slate-800 truncate">球漏接摔手套 (懊)</span>
-                                <span class="block text-[10px] text-slate-400 font-medium">同學挑戰 3</span>
-                            </div>
-                        </button>
-                        <button onclick="switchWarmUp(5)" id="btn-warmup-5" class="warmup-btn text-left p-3 rounded-xl border-l-4 border transition-all bg-white border-l-emerald-500 border-slate-100 hover:border-slate-300 flex items-center gap-3 shadow-sm">
-                            <div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 font-black text-sm shrink-0">Q5</div>
-                            <div class="flex-grow min-w-0">
-                                <span class="block text-sm font-extrabold text-slate-800 truncate">午休放鬆聽歌 (靜)</span>
-                                <span class="block text-[10px] text-slate-400 font-medium">同學挑戰 4</span>
-                            </div>
-                        </button>
-                    </div>
-
-                    <!-- 右側精緻大字卡與預覽 -->
-                    <div class="col-span-8 bg-white p-5 rounded-2xl border border-slate-100 flex flex-col justify-between shadow-lg h-full">
-                        <div class="flex gap-5 items-stretch h-[240px]">
-                            <!-- 16:9 情境圖片預覽與 Fallback 雙機制 -->
-                            <div class="w-[45%] shrink-0">
-                                <div class="warmup-image-frame h-full !pb-0 min-h-[220px]">
-                                    <img id="warmup-q-img" src="下課的意外.jpg" alt="真實之眼情境圖" class="absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-300 opacity-0" onload="handleImageSuccess(this)" onerror="handleImageError(this)">
-                                    <div id="warmup-q-fallback" class="absolute inset-0 z-0 flex flex-col items-center justify-center p-6 text-center text-white fallback-gradient">
-                                        <div id="fallback-icon" class="text-5xl mb-3 animate-bounce"></div>
-                                        <h4 id="fallback-title-text" class="text-xl font-black tracking-wide"></h4>
-                                        <p id="fallback-sub-text" class="text-[10px] opacity-80 mt-1 font-medium"></p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- 情境說明與身體觀察 -->
-                            <div class="flex-grow flex flex-col justify-between py-1 min-w-0">
-                                <div class="space-y-2">
-                                    <div class="flex flex-col gap-1">
-                                        <div class="flex items-center gap-2">
-                                            <span id="warmup-q-badge" class="px-2 py-0.5 rounded text-[10px] font-black text-amber-800 bg-amber-50 border border-amber-100">【示範題】</span>
-                                            <h3 id="warmup-q-title" class="text-base font-extrabold text-slate-800 leading-tight">情境一：下課的意外</h3>
-                                        </div>
-                                    </div>
-                                    <p id="warmup-q-desc" class="text-slate-600 text-sm leading-relaxed font-normal bg-slate-50/50 p-3 rounded-xl border border-slate-100/50">
-                                        下課時，有同學不小心把水潑在沛妤的畫作上。沛妤立刻把眉毛皺得很緊，拳頭捏得死死的，眼睛直狠狠地盯著對方。
-                                    </p>
-                                </div>
-                                <div class="space-y-1 mt-1">
-                                    <p class="text-xs font-black text-slate-400 flex items-center gap-1"><i class="fa-solid fa-magnifying-glass text-rose-500"></i> 真實之眼觀察線索 (身體特徵)：</p>
-                                    <div id="warmup-q-hint" class="bg-amber-50/60 text-amber-900 px-3.5 py-2.5 rounded-xl border border-amber-100 text-xs font-bold leading-normal">
-                                        眉毛皺緊、拳頭捏死、眼神狠盯。
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 下半部：發言鷹架 -->
-                        <div class="space-y-2.5 pt-3 border-t border-slate-100">
-                            <p class="text-xs font-black text-slate-400 flex items-center gap-1"><i class="fa-solid fa-quote-left text-rose-500"></i> 套用【入場券發言鷹架】：</p>
-                            <div id="warmup-q-scaffold" class="p-3.5 bg-rose-50/50 border border-rose-100 rounded-xl text-sm text-slate-700 leading-relaxed min-h-[65px] flex items-center justify-center text-center font-bold">
-                                「我覺得沛妤現在感到 <strong class="text-red-600 underline">生氣 (憤怒)</strong>，因為我看到 <strong class="text-red-600 underline">她把眉毛皺得很緊，拳頭捏得死死的</strong>！」
-                            </div>
-                            <button onclick="toggleWarmUpAnswer()" id="btn-reveal-answer" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl transition-all shadow-md">
-                                <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-yellow-400"></i> 模擬揭曉偵探真相 (讓台下學生對齊句型)
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4">
-                    💡 實作引導技巧：由嫣庭啟動第 1 題示範建立標準，其餘 4 題交由台下扮演大偵探的同學搶答觀察！
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 7: 核心主題圍圈與鷹架 ================= -->
-            <div class="slide" id="slide-7">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-puzzle-piece"></i> 核心對話</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto space-y-3">
-                    <div class="text-center">
-                        <h2 class="text-2xl font-black text-slate-800">主題對話第二輪：情緒象限儀與線上選卡</h2>
-                        <p class="text-xs text-slate-400 mt-1">「利用線上的情緒卡結合鷹架句型，表達『這個禮拜最能代表你的卡片』。」</p>
-                    </div>
-
-                    <div class="grid grid-cols-12 gap-6 items-stretch">
-                        <!-- 左側：步驟選擇器 -->
-                        <div class="col-span-5 bg-white p-6 rounded-2xl card-shadow border border-slate-100 flex flex-col justify-between h-[440px]">
-                            
-                            <!-- 課堂掃碼互動機制帶 QR Code -->
-                            <div onclick="openQrModal()" class="flex items-center gap-3.5 p-3 bg-gradient-to-r from-rose-50/70 to-rose-50/30 rounded-2xl border border-rose-100 shadow-sm cursor-pointer hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all group relative overflow-hidden">
-                                <div class="w-16 h-16 bg-white p-1 rounded-xl border border-rose-100 flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden">
-                                    <img id="qr-code-img" src="emotion.png" alt="情緒象限工具箱 QR Code" class="w-full h-full object-contain rounded-lg z-10 transition-transform duration-300" onload="this.classList.remove('opacity-0')" onerror="handleQrError(this)">
-                                    <div id="qr-code-fallback" class="absolute inset-0 bg-slate-50 flex flex-col items-center justify-center text-slate-400 z-0">
-                                        <i class="fa-solid fa-qrcode text-2xl text-slate-400"></i>
-                                        <span class="text-[8px] font-black text-rose-500 mt-0.5 tracking-tighter">emotion.png</span>
-                                    </div>
-                                    <div class="absolute inset-0 bg-rose-600/80 flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
-                                        <i class="fa-solid fa-magnifying-glass-plus text-lg animate-pulse"></i>
-                                        <span class="text-[8px] font-black tracking-widest mt-0.5">點擊放大</span>
-                                    </div>
-                                </div>
-                                <div class="space-y-0.5 min-w-0 flex-grow">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="inline-block px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded-full text-[9px] font-black tracking-wider uppercase">Live 課堂連線</span>
-                                        <span class="text-[9px] text-rose-500 font-extrabold animate-pulse"><i class="fa-solid fa-expand"></i> 點此大螢幕投影</span>
-                                    </div>
-                                    <h4 class="text-xs font-black text-slate-800 leading-tight">情緒象限儀線上工具箱</h4>
-                                    <p class="text-[9px] text-slate-500 font-medium leading-normal">請同學掃描左側 QR Code 進入選卡！</p>
-                                </div>
-                                <div class="absolute right-2 top-2 w-2 h-2 bg-rose-400 rounded-full animate-ping"></div>
-                            </div>
-
-                            <!-- 第一步：時間情境 -->
-                            <div class="space-y-2">
-                                <label class="block text-sm font-black text-slate-600 flex items-center gap-1.5">
-                                    <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-mono">1</span>
-                                    選擇發生的「時間與情境」
-                                </label>
-                                <div class="grid grid-cols-2 gap-2.5" id="btn-grp-time">
-                                    <button onclick="selectTime('下課走廊上')" class="time-btn bg-slate-50 border border-slate-100 rounded-xl p-3 text-sm font-bold text-slate-700 text-center hover:bg-slate-100 transition-all">下課走廊上</button>
-                                    <button onclick="selectTime('昨天打掃時間')" class="time-btn bg-slate-50 border border-slate-100 rounded-xl p-3 text-sm font-bold text-slate-700 text-center hover:bg-slate-100 transition-all">昨天打掃時間</button>
-                                </div>
-                            </div>
-
-                            <!-- 第二步：選擇工具箱卡片 -->
-                            <div class="space-y-2">
-                                <label class="block text-sm font-black text-slate-600 flex items-center gap-1.5">
-                                    <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-mono">2</span>
-                                    對應「象限代表卡」
-                                </label>
-                                <div class="grid grid-cols-3 gap-2.5" id="btn-grp-emo">
-                                    <button onclick="selectEmo('生氣 (憤怒的噴火龍)', '#ef233c', '🔴 紅色區 (高能量・不舒服)')" class="emo-btn bg-slate-50 border-l-4 border-l-red-500 border border-slate-100 rounded-xl p-3 text-xs font-black text-slate-700 hover:bg-slate-100 transition-all text-left flex items-center justify-between">
-                                        <span>生氣 (噴火龍)</span>
-                                        <span class="text-xs text-red-500">🔴</span>
-                                    </button>
-                                    <button onclick="selectEmo('興奮 (閃亮小煙火)', '#ffb703', '🟡 黃色區 (高能量・舒服)')" class="emo-btn bg-slate-50 border-l-4 border-l-amber-400 border border-slate-100 rounded-xl p-3 text-xs font-black text-slate-700 hover:bg-slate-100 transition-all text-left flex items-center justify-between">
-                                        <span>興奮 (小煙火)</span>
-                                        <span class="text-xs text-amber-500">🟡</span>
-                                    </button>
-                                    <button onclick="selectEmo('懊惱 (害羞的刺蝟)', '#3a86c8', '🔵 藍色區 (低能量・不舒服)')" class="emo-btn bg-slate-50 border-l-4 border-l-blue-400 border border-slate-100 rounded-xl p-3 text-xs font-black text-slate-700 hover:bg-slate-100 transition-all text-left flex items-center justify-between">
-                                        <span>懊惱 (刺蝟)</span>
-                                        <span class="text-xs text-blue-500">🔵</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- 第三步：選卡故事 -->
-                            <div class="space-y-2">
-                                <label class="block text-sm font-black text-slate-600 flex items-center gap-1.5">
-                                    <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-mono">3</span>
-                                    選擇對應的「卡片故事」
-                                </label>
-                                <div class="grid grid-cols-1 gap-2.5" id="btn-grp-reason">
-                                    <button onclick="selectReason('我不小心笑同學的牙套，讓他生氣不理我')" class="reason-btn bg-slate-50 border border-slate-100 rounded-xl p-3 text-xs font-bold text-slate-700 text-left hover:bg-slate-100 transition-all leading-relaxed">
-                                        😔 我不小心笑同學的牙套，讓他生氣不理我
-                                    </button>
-                                    <button onclick="selectReason('同學不問過我，就直接把我的樂高拆掉拿走')" class="reason-btn bg-slate-50 border border-slate-100 rounded-xl p-3 text-xs font-bold text-slate-700 text-left hover:bg-slate-100 transition-all leading-relaxed">
-                                        🧱 同學不問過我，就直接把我的樂高拆掉拿走
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 右側大發言卡呈現 -->
-                        <div class="col-span-7 flex flex-col justify-between h-full">
-                            <div class="bg-amber-50/50 border border-amber-100 p-6 rounded-3xl min-h-[400px] flex flex-col justify-center space-y-4">
-                                <span class="text-sm uppercase font-black tracking-widest text-amber-800 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-quote-left"></i> 
-                                    發言鷹架整合呈現 (結合工具箱身體感覺與OS)
-                                </span>
-                                <div id="assembled-scaffold" class="text-slate-600 text-sm md:text-base leading-relaxed font-bold">
-                                    <div class="space-y-4">
-                                        <p class="text-slate-500 font-medium text-sm md:text-base">
-                                            💡 <strong>操作指引：</strong><br>
-                                            點選左側「情境、工具箱對應情緒卡、卡片故事」，這裡將自動連動實施 **身體感覺** 與 **內心OS** 的高質感發言鷹架！
-                                        </p>
-                                        <div class="border-t border-dashed border-amber-200 pt-4 text-xs text-amber-950/70 font-medium space-y-1">
-                                            <p>✔ 同學掃左上角 QR Code 選取情緒卡，與大螢幕進行鷹架對齊</p>
-                                            <p>✔ 藉由把抽象情緒具體化，讓不知道怎麼開口的中年級孩子有話可說</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4 flex justify-between">
-                    <span>* 鷹架功能：利用線上圖案將抽象情緒具體化，降低學生的情緒認知負荷。</span>
-                    <span class="font-bold text-rose-500">有了情緒卡與象限儀，每顆心都能被好好接住 💖</span>
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 8: 收束與出場券 ================= -->
-            <div class="slide" id="slide-8">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-clipboard-check"></i> 收束階段</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto grid grid-cols-12 gap-8 items-center">
-                    <div class="col-span-5 flex justify-center">
-                        <div class="w-full bg-slate-900 text-white p-8 rounded-3xl h-80 flex flex-col justify-between shadow-xl">
-                            <div>
-                                <span class="text-xs uppercase font-black text-slate-400 tracking-widest">CHECK-OUT TICKET</span>
-                                <h3 class="text-3xl font-black mt-3">手拿小貓玩偶：<br>快速帶走一句話</h3>
-                            </div>
-                            <div class="text-sm text-slate-300 leading-relaxed font-light">
-                                圍圈收尾不是為了爭辯對錯。我們統一傳遞「發言小貓」，每人分享一小句今天帶走的感受 or 觀察。
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-span-7 space-y-6 text-left">
-                        <span class="text-sm font-bold text-rose-500"><i class="fa-solid fa-arrow-right-to-bracket mr-1"></i> 出場券固定發言鷹架</span>
-                        <h2 class="text-5xl font-black text-slate-800 leading-tight">
-                            「今天在這個圈子裡，<br>你帶走了什麼？」
-                        </h2>
-                        <div class="p-6 bg-emerald-50 rounded-2xl border border-emerald-100 flex items-center justify-between shadow-sm">
-                            <span class="text-sm font-bold text-emerald-800">鷹架句型範式：</span>
-                            <code class="text-base font-extrabold text-emerald-950">「我今天帶走的是 <span class="border-b-2 border-dashed border-emerald-700 px-6 pb-1">__________</span>。」</code>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4">
-                    核心精神：歸納眾人分享的心得共同點、點出「專注傾聽」帶給班級的溫慢意義。
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 9: 現場危機處理指南 ================= -->
-            <div class="slide" id="slide-9">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-shield-halved"></i> 現場求生指南</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto space-y-6">
-                    <h2 class="text-4xl font-black text-slate-800 text-center leading-tight">帶領者必修：實作現場突發狀況危機處理</h2>
-                    <p class="text-base text-slate-500 text-center -mt-4">沛妤、容辰及依玲在台上實踐「支持力」的極致演繹</p>
-
-                    <div class="grid grid-cols-2 gap-6">
-                        <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100 flex flex-col justify-between space-y-3">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full bg-rose-500 shrink-0"></span>
-                                <h4 class="text-lg font-black text-slate-800">問題 1：學生分享了個人家庭隱私</h4>
-                            </div>
-                            <p class="text-sm text-slate-600 leading-relaxed font-medium">
-                                <strong class="text-amber-800 block mb-1 text-sm font-extrabold"><i class="fa-regular fa-lightbulb"></i> 處置妙計：接住，但不深挖；課後再跟進。</strong>
-                                不要當著全班面追問細節。主帶領者用溫柔平穩語音：「謝謝你願意跟我們分享這麼真實的心情，老師聽到了。」然後把發言小貓往下傳，下課後一對一私下關心。
-                            </p>
-                        </div>
-                        <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100 flex flex-col justify-between space-y-3">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full bg-rose-500 shrink-0"></span>
-                                <h4 class="text-lg font-black text-slate-800">問題 2：學生不願意、不敢開口說話</h4>
-                            </div>
-                            <p class="text-sm text-slate-600 leading-relaxed font-medium">
-                                <strong class="text-amber-800 block mb-1 text-sm font-extrabold"><i class="fa-regular fa-lightbulb"></i> 處置妙計：降低開口門檻，允許安全沉默。</strong>
-                                改為是非題（「可以點頭或搖頭」），或溫和拍拍他：「沒關係，這隻火龍可能在睡覺，我們等一下想好再傳小貓回來。」
-                            </p>
-                        </div>
-                        <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100 flex flex-col justify-between space-y-3">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full bg-rose-500 shrink-0"></span>
-                                <h4 class="text-lg font-black text-slate-800">問題 3：現場秩序混亂、氣氛走偏</h4>
-                            </div>
-                            <p class="text-sm text-slate-600 leading-relaxed font-medium">
-                                <strong class="text-amber-800 block mb-1 text-sm font-extrabold"><i class="fa-regular fa-lightbulb"></i> 處置妙計：用姿態和溫穩聲音拉回，非大聲壓制。</strong>
-                                主帶領者主動「降低說話速度、放慢呼吸、平視同學雙眼」，依玲可以先接下小貓帶頭示範，你越沉穩，圈子就越穩。
-                            </p>
-                        </div>
-                        <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100 flex flex-col justify-between space-y-3">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full bg-rose-500 shrink-0"></span>
-                                <h4 class="text-lg font-black text-slate-800">問題 4：學生無法產生同理心、嘲笑他人</h4>
-                            </div>
-                            <p class="text-sm text-slate-600 leading-relaxed font-medium">
-                                <strong class="text-amber-800 block mb-1 text-sm font-extrabold"><i class="fa-regular fa-lightbulb"></i> 處置妙計：將真實反應納為現場素材。</strong>
-                                「你剛剛說他的感覺不重要，那你希望你快要哭的時候，別人也這樣對你嗎？」引導同學冷靜反思。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4">
-                    核心精神：帶領者並 sequence 完美的執法者，而是為孩子營造「安全避風港」的人。
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 10: 團隊分工 ================= -->
-            <div class="slide" id="slide-10">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-address-book"></i> 三、小組工作任務分配（實作分工與書面指引）</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto space-y-4">
-                    <h2 class="text-3xl font-extrabold text-slate-800 text-center">第一組 6/10 當天團隊實作分工架構</h2>
-                    <p class="text-sm text-slate-400 text-center -mt-2">請點選下方名牌，右側將自動亮起並高亮呈現對應的具體職職！</p>
-
-                    <div class="grid grid-cols-12 gap-8 items-center">
-                        <!-- 左側名字按鈕 -->
-                        <div class="col-span-5 grid grid-cols-2 gap-2" id="btn-grp-members">
-                            <button onclick="highlightTask('沛妤容辰')" id="btn-mem-1" class="mem-btn bg-white border border-slate-200 text-slate-800 font-bold p-3.5 rounded-xl text-sm hover:bg-slate-50 transition-all text-center">沛妤 / 容辰</button>
-                            <button onclick="highlightTask('依玲')" id="btn-mem-2" class="mem-btn bg-white border border-slate-200 text-slate-800 font-bold p-3.5 rounded-xl text-sm hover:bg-slate-50 transition-all text-center">依玲</button>
-                            <button onclick="highlightTask('錦庭')" id="btn-mem-3" class="mem-btn bg-white border border-slate-200 text-slate-800 font-bold p-3.5 rounded-xl text-sm hover:bg-slate-50 transition-all text-center">錦庭</button>
-                            <button onclick="highlightTask('嫣庭')" id="btn-mem-4" class="mem-btn bg-white border border-slate-200 text-slate-800 font-bold p-3.5 rounded-xl text-sm hover:bg-slate-50 transition-all text-center">嫣庭</button>
-                            <button onclick="highlightTask('宜慧')" id="btn-mem-5" class="mem-btn bg-white border border-slate-200 text-slate-800 font-bold p-3.5 rounded-xl text-sm hover:bg-slate-50 transition-all text-center">宜慧</button>
-                            <button onclick="highlightTask('全體')" id="btn-mem-6" class="mem-btn bg-slate-900 border border-slate-800 text-white font-bold p-3.5 rounded-xl text-sm hover:bg-slate-800 transition-all text-center">第一組全體</button>
-                        </div>
-
-                        <!-- 右側具體任務 -->
-                        <div class="col-span-7 bg-slate-50 p-6 rounded-3xl border border-slate-100 min-h-[230px] flex items-center justify-center">
-                            <div id="member-task-desc" class="text-slate-600 text-base leading-relaxed text-center">
-                                請點選左側組員名牌，即可查看他們在 6/10 當天圍圈現場的專業擔當與神聖任務喔！
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-xs text-slate-400 border-t border-slate-100 pt-4">
-                    共同默契：每組 5-6 人，每位組員皆具備明確角色定位，共同展現支持性力量。
-                </div>
-            </div>
-
-            <!-- ================= SLIDE 11: 結語與致謝 ================= -->
-            <div class="slide" id="slide-11">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-sm font-bold text-slate-400"><i class="fa-solid fa-heart"></i> 尾聲與叮嚀</span>
-                    <span class="text-sm font-bold text-rose-500">真實之眼：圍圈實作</span>
-                </div>
-
-                <div class="my-auto text-center space-y-7">
-                    <div class="w-20 h-20 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 text-4xl mx-auto shadow-inner">
-                        <i class="fa-solid fa-magnifying-glass animate-pulse"></i>
-                    </div>
-                    <div class="space-y-3">
-                        <p class="text-xl font-bold text-slate-500">「觀察每一個細微的身體線索，看見最真實的心。」</p>
-                        <h2 class="text-5xl font-black text-rose-600 tracking-tight">「每個人，都是自己的情緒偵探。」</h2>
-                    </div>
-                    <p class="text-sm text-slate-400 max-w-xl mx-auto font-light leading-relaxed">
-                        帶圍圈，最重要的並非千錘百鍊的精湛技巧，而是你身為引導者，有沒有真的坐在同一個高度上，認真去聽、接納孩子的聲音。
-                    </p>
-                </div>
-
-                <div class="text-xs text-slate-500 border-t border-slate-100 pt-4 flex justify-between">
-                    <span>© 114-2 人際關係與溝通 第一組全體發表致謝</span>
-                    <span class="font-bold text-slate-700">南臺科技大學師資培育中心</span>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- ================= 簡報控制大底座 ================= -->
-        <div class="fixed bottom-6 flex items-center justify-between w-[1280px] px-6 z-40" style="left: 50%; transform: translateX(-50%);">
-            <!-- Left down corner: drawer controller -->
-            <button onclick="toggleDrawer()" class="w-14 h-14 bg-slate-900 text-white rounded-full flex items-center justify-center hover:bg-slate-800 transition-all shadow-lg text-lg">
-                <i class="fa-solid fa-bars-staggered"></i>
-            </button>
-
-            <!-- Mid bar: progress bar -->
-            <div class="flex-grow mx-8 bg-slate-800/10 h-2.5 rounded-full overflow-hidden relative">
-                <div id="progress-bar" class="absolute top-0 left-0 h-full bg-rose-500 transition-all duration-300" style="width: 9.09%;"></div>
-            </div>
-
-            <!-- Right down corner: page number and next/prev button -->
-            <div class="flex items-center gap-3">
-                <span id="slide-number" class="text-base font-mono font-black text-white px-5 py-2.5 bg-slate-900 rounded-full shadow-md">1 / 11</span>
-                <div class="flex gap-1.5">
-                    <button onclick="prevSlide()" class="w-14 h-14 bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 rounded-full flex items-center justify-center transition-all shadow-md text-lg">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                    <button onclick="nextSlide()" class="w-14 h-14 bg-rose-500 text-white hover:bg-rose-600 rounded-full flex items-center justify-center transition-all shadow-md text-lg">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
+<div class="screen-only">
+  <header class="bar">
+    <div class="wrap bar-in">
+      <div class="brand">
+        <div class="logo floaty">🏠</div>
+        <div><h1>情緒小客人</h1><p>真實之眼－看到自己的心 ・ 中年級 SEL 圍圈</p></div>
+      </div>
+      <div class="tools">
+        <button class="tbtn orange pop" onclick="toggleProjector()">📺 投影模式</button>
+        <button class="tbtn rose pop" onclick="window.print()">✂️ 印成小卡</button>
+      </div>
     </div>
+  </header>
 
-    <!-- ================= 自訂精美提示對話框 ================= -->
-    <div id="custom-alert" class="fixed inset-0 bg-black/70 backdrop-blur-md hidden z-50 flex items-center justify-center transition-all duration-300">
-        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 border border-slate-100 text-center space-y-6">
-            <div class="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center text-rose-500 text-3xl mx-auto">
-                <i class="fa-solid fa-bell animate-bounce"></i>
-            </div>
-            <div class="space-y-2">
-                <h3 class="text-xl font-black text-slate-800">溫馨提醒</h3>
-                <p id="custom-alert-text" class="text-slate-500 text-base leading-relaxed font-medium"></p>
-            </div>
-            <button onclick="closeCustomAlert()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-3.5 rounded-xl transition-all shadow-lg shadow-rose-100">
-                收到，繼續加油！
-            </button>
-        </div>
+  <main class="wrap">
+    <section class="ask">
+      <span class="pill">Tap a feeling ・ 點一點你的心情</span>
+      <h2>你現在心裡，住了哪一隻<span class="hl">情緒小客人</span>呢？</h2>
+      <p class="sub">點一隻最像你今天的小客人，看看牠住進來時，你的身體會有什麼感覺。</p>
+    </section>
+
+    <section class="filter" id="mood-filter">
+      <button class="zone-btn pop" data-zone="all" onclick="filterZone('all')">🌈 全部小客人</button>
+      <button class="zone-btn pop" data-zone="red" onclick="filterZone('red')">🔥 紅色・好熱好衝</button>
+      <button class="zone-btn pop" data-zone="yellow" onclick="filterZone('yellow')">☀️ 黃色・好亮好嗨</button>
+      <button class="zone-btn pop" data-zone="blue" onclick="filterZone('blue')">🌧️ 藍色・悶悶的</button>
+      <button class="zone-btn pop" data-zone="green" onclick="filterZone('green')">🍃 綠色・好放鬆</button>
+    </section>
+
+    <section><div class="grid" id="tile-grid"></div></section>
+  </main>
+
+  <footer>
+    <p>💖 南臺科技大學 師資培育中心・人際關係與溝通 第一組</p>
+    <p>沛妤・容辰・依玲・錦庭・嫣庭・宜慧</p>
+  </footer>
+</div>
+
+<div class="modal screen-only" id="card-modal" onclick="if(event.target===this)closeCard()">
+  <div class="modal-in"><div class="card door" id="card-body"></div></div>
+</div>
+
+<div class="proj screen-only" id="projector">
+  <button class="proj-x" onclick="toggleProjector()">✕</button>
+  <div class="proj-in" id="projector-body"></div>
+  <div class="proj-nav">
+    <button class="pop" onclick="projNav(-1)">← 上一隻</button>
+    <button class="pop" onclick="projNav(1)">下一隻 →</button>
+  </div>
+</div>
+
+<div id="print-sheet"></div>
+
+<script>
+const GUESTS=[
+ {id:'anger',name:'生氣',mascot:'生氣的小噴火龍',zone:'red',color:'#ef4444',soft:'#FEE7E4',img:'angry-dragon.jpg',emoji:'🔥',
+  body:[['✊','拳頭握緊緊'],['🥵','臉變得好熱'],['💥','心跳很大力']],
+  tip:'慢慢深呼吸，在心裡數到 10，讓火龍的火氣慢慢消下去。',self:'生氣噴火龍'},
+ {id:'nervous',name:'緊張',mascot:'發抖的小鹿',zone:'red',color:'#f97316',soft:'#FFEAD7',img:'nervous-deer.jpg',emoji:'🦌',
+  body:[['🫨','手會發抖'],['💧','手心冒汗'],['😖','肚子怪怪的']],
+  tip:'雙腳穩穩踩地板，深呼吸，告訴自己：慢慢來，我做得到。',self:'發抖小鹿'},
+ {id:'excited',name:'興奮',mascot:'閃亮小煙火',zone:'yellow',color:'#f59e0b',soft:'#FFF1D1',img:'excited-firework.jpg',emoji:'🎆',
+  body:[['😄','一直想笑'],['🤸','好想跳起來'],['⚡','全身有電']],
+  tip:'開心要分享！跟好朋友擊個掌，把這份好心情傳出去。',self:'閃亮小煙火'},
+ {id:'wronged',name:'委屈',mascot:'淋雨的小貓',zone:'blue',color:'#0ea5e9',soft:'#DEF1FB',img:'wronged-cat.jpg',emoji:'🐱',
+  body:[['🥹','眼睛濕濕'],['😢','喉嚨酸酸'],['☔','胸口悶悶']],
+  tip:'先深呼吸，用完整的話把事情說清楚；說不出口，可以找信任的大人。',self:'委屈小貓'},
+ {id:'frustrated',name:'受挫',mascot:'垂頭的小烏雲',zone:'blue',color:'#6366f1',soft:'#E6E7FB',img:'frustrated-cloud.jpg',emoji:'🌧️',
+  body:[['😮‍💨','全身沒力'],['😔','一直嘆氣'],['🫠','好想放棄']],
+  tip:'伸個懶腰，告訴自己：學不會很正常，這代表我快要進步了！',self:'垂頭小烏雲'},
+ {id:'regret',name:'懊惱',mascot:'害羞的小刺蝟',zone:'blue',color:'#64748b',soft:'#E9EDF1',img:'shy-hedgehog.jpg',emoji:'🦔',
+  body:[['🙈','低頭不敢看'],['😞','心裡重重'],['🫳','一直摳手指']],
+  tip:'看見自己做錯，很勇敢！走過去，認真說一聲：對不起。',self:'害羞小刺蝟'},
+ {id:'fear',name:'害怕',mascot:'膽小的小幽靈',zone:'blue',color:'#8b5cf6',soft:'#EDE6FB',img:'fear-ghost.jpg',emoji:'👻',
+  body:[['😨','身體縮起來'],['🤝','想找人牽手'],['💓','心跳好快']],
+  tip:'牽好朋友的手，走到明亮、有人的地方，對自己說：我很安全。',self:'膽小小幽靈'},
+ {id:'calm',name:'平靜',mascot:'溫柔的微風',zone:'green',color:'#10b981',soft:'#D9F5EA',img:'calm-breeze.jpg',emoji:'🍃',
+  body:[['😌','呼吸順順的'],['🍃','肩膀好放鬆'],['☁️','輕飄飄的']],
+  tip:'好好享受這份舒服！把這個感覺記在心裡，下次難過時拿出來。',self:'溫柔微風'},
+];
+const ZONE={all:'#43352B',red:'#ef4444',yellow:'#f59e0b',blue:'#0ea5e9',green:'#10b981'};
+let curZone='all', projIndex=0;
+
+function renderTiles(){
+  const list = curZone==='all'?GUESTS:GUESTS.filter(g=>g.zone===curZone);
+  document.getElementById('tile-grid').innerHTML = list.map((g,i)=>`
+    <button class="tile pop guest-in" style="border-color:${g.soft}; animation-delay:${i*45}ms" onclick="openCard('${g.id}')">
+      <div class="pic"><img src="${g.img}" alt="${g.mascot}" loading="lazy"><span class="emo">${g.emoji}</span></div>
+      <div class="label" style="background:${g.soft}">
+        <div><div class="nm" style="color:${g.color}">${g.name}</div><div class="ms">${g.mascot}</div></div>
+        <span class="go" style="background:${g.color}">›</span>
+      </div>
+    </button>`).join('');
+}
+function filterZone(z){
+  curZone=z;
+  document.querySelectorAll('.zone-btn').forEach(b=>{
+    const on=b.dataset.zone===z;
+    b.style.background = on?ZONE[z]:'#fff';
+    b.style.color = on?'#fff':'var(--ink)';
+    b.style.borderColor = on?ZONE[z]:'var(--line)';
+    b.style.boxShadow = on?'0 4px 12px rgba(0,0,0,.15)':'0 2px 0 #ffe7d2';
+  });
+  renderTiles();
+}
+function cardHTML(g){
+  return `
+  <button class="xbtn" onclick="closeCard()">✕</button>
+  <div class="hero"><img src="${g.img}" alt="${g.mascot}"><div class="fade" style="background:linear-gradient(180deg,transparent,${g.soft})"></div></div>
+  <div class="pad" style="background:${g.soft}">
+    <div class="head"><div class="nm" style="color:${g.color}">${g.name}</div><div class="ms">${g.emoji} ${g.mascot}</div></div>
+    <div class="sec-t" style="color:${g.color}">👀 牠來的時候，我的身體會…</div>
+    <div class="chips">${g.body.map(b=>`<div class="chip"><div class="e">${b[0]}</div><div class="t">${b[1]}</div></div>`).join('')}</div>
+    <div class="tipbox" style="border-color:${g.color}">
+      <div class="l" style="color:${g.color}">💪 我可以這樣做</div>
+      <div class="x">${g.tip}</div>
     </div>
-
-    <!-- ================= 投影大字版 QR Code 彈出視窗 ================= -->
-    <div id="qr-large-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden z-[60] flex items-center justify-center transition-all duration-300" onclick="closeQrModal()">
-        <div class="bg-white rounded-3xl p-8 max-w-lg w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 border border-slate-100 text-center space-y-6" onclick="event.stopPropagation()">
-            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-qrcode text-rose-500 text-2xl animate-pulse"></i>
-                    <span class="font-black text-lg text-slate-800">課堂大螢幕投影連線模式</span>
-                </div>
-                <button onclick="closeQrModal()" class="text-slate-400 hover:text-slate-600 transition-all text-xl">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            
-            <!-- 大版 QR Code 預覽 -->
-            <div class="w-72 h-72 mx-auto bg-white p-3 rounded-2xl border-4 border-rose-100 flex items-center justify-center relative overflow-hidden shadow-md">
-                <img id="qr-code-large-img" src="emotion.png" alt="情緒象限工具箱 QR Code 大圖" class="w-full h-full object-contain rounded-lg z-10 transition-transform duration-300" onload="this.classList.remove('opacity-0')" onerror="handleLargeQrError(this)">
-                <!-- 放大版離線預覽圖樣 -->
-                <div id="qr-code-large-fallback" class="absolute inset-0 bg-slate-50 flex flex-col items-center justify-center text-slate-400 z-0 space-y-3">
-                    <i class="fa-solid fa-qrcode text-8xl text-slate-200"></i>
-                    <span class="text-xs font-black text-rose-500 tracking-widest bg-rose-50 px-2.5 py-1 rounded-full border border-rose-100">請放入 emotion.png 圖片</span>
-                </div>
-            </div>
-            
-            <div class="space-y-1">
-                <p class="text-base font-black text-slate-800 flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-mobile-screen-button text-rose-500 animate-bounce"></i>
-                    請台下同學拿起手機，立即掃碼！
-                </p>
-                <p class="text-xs text-slate-400">掃描後即可瞬間加入專屬的「情緒象限儀線上工具箱」進行連線選卡。</p>
-            </div>
-            
-            <button onclick="closeQrModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-3.5 rounded-xl transition-all shadow-md">
-                掃碼完畢，返回簡報
-            </button>
-        </div>
+    <div class="speakbox" style="border-color:${g.color}55">
+      <div class="l" style="color:${g.color}">🎤 換我在圈圈裡說說看</div>
+      <div class="s">我覺得自己像「<b style="color:${g.color}">${g.self}</b>」，<br>
+      因為 <span class="blank" style="color:${g.color}"></span>，<br>
+      我的身體 <span class="blank" style="color:${g.color}"></span>。</div>
     </div>
-
-    <!-- ================= JAVASCRIPT 全功能邏輯區塊 ================= -->
-    <script>
-        let currentSlide = 1;
-        const totalSlides = 11;
-        let isDrawerOpen = false;
-
-        // 電子計時器
-        let timerSeconds = 2700; // 45分鐘
-        let timerInterval = null;
-        let isTimerRunning = false;
-
-        // 鷹架組合暫存
-        let selTime = '';
-        let selEmo = '';
-        let selReason = '';
-        let selColor = '';
-        let selZone = '';
-
-        // 開關式偵探真相變數
-        let isAnswerRevealed = false;
-
-        // 圍圈流程階段檢查點 (自動提醒)
-        const timeCheckpoints = [
-            { time: 2520, message: "⏰ 溫馨提醒：『入圈與規則 (3分鐘)』時間差不多囉！準備帶領大家進入『暖身活動』啦！" }, // 剩 42 分鐘
-            { time: 2220, message: "⏰ 溫馨提醒：『暖身活動 (5分鐘)』時間到囉！準備進入核心的『主題圍圈』囉！" }, // 剩 37 分鐘
-            { time: 1020, message: "⏰ 溫馨提醒：『主題圍圈 (20分鐘)』時間差不多結束囉！準備進入『收束 Check-out』！" }, // 剩 17 分鐘
-            { time: 720, message: "⏰ 溫馨提醒：『收束 Check-out (5分鐘)』時間到！接下來準備交給外圈準教師進行『外圈回饋』囉！" }, // 剩 12 分鐘
-            { time: 300, message: "⏰ 溫馨提醒：『外圈回饋』時間結束！最後 5 分鐘，請將時間交給教授進行『教師回饋』！" } // 剩 5 分鐘
-        ];
-
-        // 情緒工具箱核心資料庫
-        const cardToolboxData = {
-            '生氣 (憤怒的噴火龍)': {
-                icon: '🔥',
-                body: '拳頭捏得死死的、眉毛皺得很緊、眼睛直狠狠瞪著',
-                os: '「氣死我了！為什麼不問我就直接動我的東西！我現在像火一樣熱熱、衝動的！」',
-                advice: '在內心倒數 10 秒，或者深深吐氣，把噴火龍體內過熱的火氣慢慢吹散。'
-            },
-            '興奮 (閃亮小煙火)': {
-                icon: '🎆',
-                body: '嘴角不自覺上揚、眼神閃閃發亮、身體輕快像想跟著節奏跳舞',
-                os: '「太棒了！今天真是我的幸運日！身體裡好像有亮閃閃、充滿活力的能量在放煙火！」',
-                advice: '可以和好朋友開心地擊掌，或者跟身旁的人分享，將這個溫慢的舒服能量傳遞出去！'
-            },
-            '懊惱 (害羞的刺蝟)': {
-                icon: '🦔',
-                body: '低著頭不敢看人、心裡感覺塞塞重重的、手手指頭一直掘著指甲',
-                os: '「我剛剛為什麼要開那個沒禮貌的玩笑？我明明不是故意要讓他傷心不理我的。」',
-                advice: '這代表您的「真實之眼」看見自己做錯了，這很勇敢！請主動走過去，認真跟對方說：對不起。'
-            },
-            '委屈 (受委屈小貓)': {
-                icon: '🐱',
-                body: '眼眶紅紅的、感覺喉嚨酸酸的、像卡了東西一樣，低著頭好想哭',
-                os: '「又不是我的錯，為什麼大家都要指指點點，一邊看著我一邊在旁邊偷笑？...」',
-                advice: '給自己一個大大的擁抱，這時候「受委屈小貓」在淋雨，對自己說：我可以哭，這不是我的錯。'
-            },
-            '受挫 (混亂的烏雲)': {
-                icon: '☁️',
-                body: '身體像漏氣的氣球軟綿綿的、一直大聲嘆氣、低著頭整個人沒力氣',
-                os: '「我已經這麼努力去練習接球了，為什麼關鍵時刻還是漏接？我是不是太笨了...」',
-                advice: '先在座位上伸個懶腰，對自己說：「學不會是很正常的，這代表我正準備要往前跨出一步了！」'
-            },
-            '緊張 (顫抖的小鹿)': {
-                icon: '🦌',
-                body: '兩手用力抓緊衣服衣角、牙齒咬著下唇、心跳特別快、手心冒汗',
-                os: '「完蛋了！大家都在看我，如果我等一下表現不好，會被嘲笑嗎？...」',
-                advice: '溫慢地拍拍大腿，放慢呼吸。這隻害羞顫抖的小鹿需要時間，對自己說：慢慢來，你可以的。'
-            }
-        };
-
-        // 提示彈出窗控制
-        function showCustomAlert(text) {
-            document.getElementById('custom-alert-text').innerText = text;
-            const modal = document.getElementById('custom-alert');
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.firstElementChild.classList.remove('scale-95');
-                modal.firstElementChild.classList.add('scale-100');
-            }, 10);
-        }
-
-        function closeCustomAlert() {
-            const modal = document.getElementById('custom-alert');
-            modal.firstElementChild.classList.remove('scale-100');
-            modal.firstElementChild.classList.add('scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 150);
-        }
-
-        function openQrModal() {
-            const modal = document.getElementById('qr-large-modal');
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.firstElementChild.classList.remove('scale-95');
-                modal.firstElementChild.classList.add('scale-100');
-            }, 10);
-        }
-
-        function closeQrModal() {
-            const modal = document.getElementById('qr-large-modal');
-            modal.firstElementChild.classList.remove('scale-100');
-            modal.firstElementChild.classList.add('scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 150);
-        }
-
-        // 響應式：16:9 自動等比例縮放
-        function adjustSlideScale() {
-            const container = document.getElementById('slide-deck');
-            const wrapper = document.getElementById('swipe-zone');
-            
-            const wrapperWidth = wrapper.clientWidth;
-            const wrapperHeight = wrapper.clientHeight;
-            
-            const targetWidth = 1280;
-            const targetHeight = 720;
-            
-            const scaleX = wrapperWidth / targetWidth;
-            const scaleY = wrapperHeight / targetHeight;
-            
-            let finalScale = Math.min(scaleX, scaleY);
-            if (finalScale > 1) finalScale = 1; 
-            if (finalScale < 0.1) finalScale = 1; 
-            
-            container.style.transform = `scale(${finalScale})`;
-        }
-
-        function updateSlide() {
-            document.querySelectorAll('.slide').forEach((el, index) => {
-                if (index + 1 === currentSlide) {
-                    el.classList.add('active');
-                } else {
-                    el.classList.remove('active');
-                }
-            });
-
-            document.getElementById('slide-number').innerText = `${currentSlide} / ${totalSlides}`;
-            const percent = (currentSlide / totalSlides) * 100;
-            document.getElementById('progress-bar').style.width = `${percent}%`;
-
-            document.querySelectorAll('.nav-item').forEach((item, index) => {
-                if (index + 1 === currentSlide) {
-                    item.className = "nav-item w-full text-left p-3 rounded-xl text-sm font-bold bg-rose-500 text-white flex items-center justify-between shadow-sm";
-                } else {
-                    item.className = "nav-item w-full text-left p-3 rounded-xl text-sm text-slate-400 hover:bg-slate-800 hover:text-white transition-all flex items-center justify-between";
-                }
-            });
-        }
-
-        function nextSlide() {
-            if (currentSlide < totalSlides) {
-                currentSlide++;
-                updateSlide();
-            }
-        }
-
-        function prevSlide() {
-            if (currentSlide > 1) {
-                currentSlide--;
-                updateSlide();
-            }
-        }
-
-        function toggleDrawer() {
-            const drawer = document.getElementById('drawer');
-            isDrawerOpen = !isDrawerOpen;
-            if (isDrawerOpen) {
-                drawer.classList.remove('-translate-x-full');
-            } else {
-                drawer.classList.add('-translate-x-full');
-            }
-        }
-
-        function jumpToSlide(num) {
-            currentSlide = num;
-            updateSlide();
-            toggleDrawer();
-        }
-
-        function formatTimerDisplay(sec) {
-            const mins = Math.floor(sec / 60);
-            const secs = sec % 60;
-            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        }
-
-        // 計時器運作與自動檢測流程
-        function toggleTimer() {
-            const btn = document.getElementById('btn-timer-toggle');
-            if (isTimerRunning) {
-                clearInterval(timerInterval);
-                btn.innerHTML = `<i class="fa-solid fa-play mr-1"></i> 繼續`;
-                btn.className = "flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px] py-1.5 rounded-lg transition-all shadow-md active:scale-95";
-                isTimerRunning = false;
-            } else {
-                timerInterval = setInterval(() => {
-                    if (timerSeconds > 0) {
-                        timerSeconds--;
-                        document.getElementById('timer-display').innerText = formatTimerDisplay(timerSeconds);
-
-                        // 檢查是否有符合的流程時間點
-                        const checkpoint = timeCheckpoints.find(cp => cp.time === timerSeconds);
-                        if (checkpoint) {
-                            showCustomAlert(checkpoint.message);
-                        }
-                    } else {
-                        clearInterval(timerInterval);
-                        showCustomAlert("時間到！大圍圈實作順利完成！");
-                    }
-                }, 1000);
-                btn.innerHTML = `<i class="fa-solid fa-pause mr-1"></i> 暫停`;
-                btn.className = "flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] py-1.5 rounded-lg transition-all shadow-md active:scale-95";
-                isTimerRunning = true;
-            }
-        }
-
-        function resetTimer() {
-            clearInterval(timerInterval);
-            timerSeconds = 2700; 
-            isTimerRunning = false;
-            document.getElementById('timer-display').innerText = "45:00";
-            const btn = document.getElementById('btn-timer-toggle');
-            btn.innerHTML = `<i class="fa-solid fa-play mr-1"></i> 開始`;
-            btn.className = "flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px] py-1.5 rounded-lg transition-all shadow-md active:scale-95";
-        }
-
-        // ================= 拖曳計時器核心邏輯 =================
-        const floatingTimer = document.getElementById("floating-timer");
-        let isDraggingTimer = false;
-        let dragStartX, dragStartY;
-        let initialLeft, initialTop;
-        let transformOffsetRemoved = false;
-
-        // 綁定滑鼠與觸控事件
-        floatingTimer.addEventListener('mousedown', startDrag);
-        floatingTimer.addEventListener('touchstart', startDrag, {passive: false});
-
-        function startDrag(e) {
-            // 如果點擊的是裡面的按鈕或圖示，不要觸發拖曳
-            if (e.target.tagName.toLowerCase() === 'button' || e.target.closest('button')) return;
-            
-            isDraggingTimer = true;
-            
-            if (e.type === 'touchstart') {
-                dragStartX = e.touches[0].clientX;
-                dragStartY = e.touches[0].clientY;
-            } else {
-                e.preventDefault(); // 防止選取文字
-                dragStartX = e.clientX;
-                dragStartY = e.clientY;
-            }
-
-            // 第一次拖曳時，移除 CSS 預設的 transform: translateX(-50%)，改為純 top/left 絕對定位
-            // 這樣可以避免拖曳時座標瞬間跳動
-            if (!transformOffsetRemoved) {
-                const rect = floatingTimer.getBoundingClientRect();
-                floatingTimer.style.transform = 'none';
-                floatingTimer.style.left = rect.left + 'px';
-                floatingTimer.style.top = rect.top + 'px';
-                transformOffsetRemoved = true;
-            }
-
-            initialLeft = floatingTimer.offsetLeft;
-            initialTop = floatingTimer.offsetTop;
-
-            document.addEventListener('mousemove', doDrag);
-            document.addEventListener('touchmove', doDrag, {passive: false});
-            document.addEventListener('mouseup', endDrag);
-            document.addEventListener('touchend', endDrag);
-        }
-
-        function doDrag(e) {
-            if (!isDraggingTimer) return;
-            e.preventDefault(); 
-
-            let clientX, clientY;
-            if (e.type === 'touchmove') {
-                clientX = e.touches[0].clientX;
-                clientY = e.touches[0].clientY;
-            } else {
-                clientX = e.clientX;
-                clientY = e.clientY;
-            }
-
-            const deltaX = clientX - dragStartX;
-            const deltaY = clientY - dragStartY;
-
-            let newLeft = initialLeft + deltaX;
-            let newTop = initialTop + deltaY;
-
-            // 防呆限制：不讓計時器跑出螢幕外
-            const maxLeft = window.innerWidth - floatingTimer.offsetWidth;
-            const maxTop = window.innerHeight - floatingTimer.offsetHeight;
-            
-            if(newLeft < 0) newLeft = 0;
-            if(newTop < 0) newTop = 0;
-            if(newLeft > maxLeft) newLeft = maxLeft;
-            if(newTop > maxTop) newTop = maxTop;
-
-            floatingTimer.style.left = newLeft + 'px';
-            floatingTimer.style.top = newTop + 'px';
-        }
-
-        function endDrag() {
-            isDraggingTimer = false;
-            document.removeEventListener('mousemove', doDrag);
-            document.removeEventListener('touchmove', doDrag);
-            document.removeEventListener('mouseup', endDrag);
-            document.removeEventListener('touchend', endDrag);
-        }
-
-        // 5 大暖身偵探情境資料庫 (省略部分重複內容以保持簡潔)
-        const warmUpScenarios = {
-            1: {
-                title: "情境一：下課的意外 (組員示範題)",
-                roleBadge: "【嫣庭示範・建立標準】",
-                imgSrc: "下課的意外.jpg",
-                desc: "下課時，有同學不小心把水潑在沛妤的畫作上。沛妤立刻把眉毛皺得很緊，拳頭捏得死死的，眼睛直狠狠地盯著對方。",
-                hint: "眉毛皺緊、拳頭捏死、眼神狠盯。",
-                scaffold: "「我覺得沛妤現在感到 <strong class='text-red-600 underline'>生氣 (憤怒)</strong>，因為我看到 <strong class='text-red-600 underline'>她把眉毛皺得很緊，拳頭捏得死死的</strong>！」",
-                fallbackIcon: "<i class='fa-solid fa-palette text-amber-300 mr-2'></i><i class='fa-solid fa-glass-water-droplet text-blue-300'></i>",
-                fallbackTitle: "下課的意外",
-                fallbackGradient: "from-rose-500 via-orange-500 to-red-600",
-                fallbackSub: "圖片已設定。下載到本機與圖片放在一起即可載入！"
-            },
-            2: {
-                title: "情境二：打掃除時間的嘲笑",
-                roleBadge: "【台下同學挑戰】",
-                imgSrc: "打掃被笑事件.jpg",
-                desc: "打掃時間，錦庭正在用力掃地，突然聽到隔壁組的同學看著他指指點點、一邊偷笑。錦庭立刻把頭垂得低低的，咬著指甲，整個人縮在教室角落默默不說話。",
-                hint: "垂著頭、身體縮在角落、咬著指甲不發一語。",
-                scaffold: "「我覺得錦庭現在感到 <span class='text-sky-600 font-bold border-b-2 border-dashed border-sky-400 px-4'>_______</span>，因為我看到 <span class='text-sky-600 font-bold border-b-2 border-dashed border-sky-400 px-4'>_______</span>！」",
-                reveal: "「我覺得錦庭現在感到 <strong class='text-sky-600 underline'>委屈 (受挫)</strong>，因為我看到 <strong class='text-sky-600 underline'>他把頭垂得低低的、整個人縮在角落咬指甲不說話</strong>！」",
-                fallbackIcon: "<i class='fa-solid fa-broom text-amber-200 mr-2'></i><i class='fa-solid fa-face-sad-tear text-blue-200'></i>",
-                fallbackTitle: "打掃被笑事件",
-                fallbackGradient: "from-sky-500 via-indigo-500 to-blue-600",
-                fallbackSub: "圖片已設定。下載到本機與圖片放在一起即可載入！"
-            },
-            3: {
-                title: "情境三：分組時的落單",
-                roleBadge: "【台下同學挑戰】",
-                imgSrc: "體育分組落單.jpg",
-                desc: "體育課分組活動時，大家在 30 秒內迅速找好了隊友，只剩下宜慧一個人站在操場中央。宜慧兩隻手一直用力抓著衣服的衣角，牙齒緊緊咬著下唇，眼睛紅紅的看著地板。",
-                hint: "兩手用力抓衣服、牙齒緊咬下唇、眼睛紅紅、盯著地板。",
-                scaffold: "「我覺得宜慧現在感到 <span class='text-purple-600 font-bold border-b-2 border-dashed border-purple-400 px-4'>_______</span>，因為我看到 <span class='text-purple-600 font-bold border-b-2 border-dashed border-purple-400 px-4'>_______</span>！」",
-                reveal: "「我覺得宜慧現在感到 <strong class='text-purple-600 underline'>緊張 (害怕)</strong>，因為我看到 <strong class='text-purple-600 underline'>她兩手用力捏著衣角、緊咬下唇且眼睛紅紅地看著地板</strong>！」",
-                fallbackIcon: "<i class='fa-solid fa-child-reaching text-amber-300 mr-2'></i><i class='fa-solid fa-heart-crack text-rose-300'></i>",
-                fallbackTitle: "體育分組落單",
-                fallbackGradient: "from-purple-500 via-violet-500 to-fuchsia-600",
-                fallbackSub: "圖片已設定。下載到本機與圖片放在一起即可載入！"
-            },
-            4: {
-                title: "情境四：球漏接摔手套",
-                roleBadge: "【台下同學挑戰】",
-                imgSrc: "球漏接摔手套.jpg",
-                desc: "樂樂棒球比賽中，容辰接球時不小心漏接了，導致全隊最後輸掉了比賽。容辰一邊大聲嘆氣，一邊用力把手套朝地上重摔，大喊：『煩死了！不玩了！』",
-                hint: "用力摔手套、大聲嘆氣、憤怒大吼、放棄不玩。",
-                scaffold: "「我覺得容辰現在感到 <span class='text-orange-600 font-bold border-b-2 border-dashed border-orange-400 px-4'>_______</span>，因為我看到 <span class='text-orange-600 font-bold border-b-2 border-dashed border-orange-400 px-4'>_______</span>！」",
-                reveal: "「我覺得容辰現在感到 <strong class='text-orange-600 underline'>懊惱 (自責)</strong>，因為我看到 <strong class='text-orange-600 underline'>她用力嘆氣，還狠狠地把手套往地上重摔</strong>！」",
-                fallbackIcon: "<i class='fa-solid fa-baseball text-white mr-2 animate-spin'></i><i class='fa-solid fa-fire text-amber-400'></i>",
-                fallbackTitle: "球漏接摔手套",
-                fallbackGradient: "from-orange-500 via-rose-500 to-red-600",
-                fallbackSub: "圖片已設定。下載到本機與圖片放在一起即可載入！"
-            },
-            5: {
-                title: "情境五：放鬆的閱讀時光",
-                roleBadge: "【台下同學挑戰】",
-                imgSrc: "午休放鬆聽歌.jpg",
-                desc: "午休時間，依玲正安靜地坐在座位上，一邊聽著教室廣播傳來的輕音樂，一邊看著自己最心愛的魔法繪本。此時她雙肩自然垂下，嘴角微微上揚，身體跟著節奏輕輕搖擺。",
-                hint: "肩膀自然下垂放鬆、嘴角微微上揚、身體隨音樂輕搖。",
-                scaffold: "「我覺得依玲現在感到 <span class='text-emerald-600 font-bold border-b-2 border-dashed border-emerald-400 px-4'>_______</span>，因為我看到 <span class='text-emerald-600 font-bold border-b-2 border-dashed border-emerald-400 px-4'>_______</span>！」",
-                reveal: "「我覺得依玲現在感到 <strong class='text-emerald-600 underline'>平靜 (放鬆)</strong>，因為我看到 <strong class='text-emerald-600 underline'>她肩膀很放鬆、嘴角微微上揚，還跟著音樂輕快搖擺</strong>！」",
-                fallbackIcon: "<i class='fa-solid fa-headphones text-teal-200 mr-2'></i><i class='fa-solid fa-music text-emerald-200'></i>",
-                fallbackTitle: "午休放鬆聽歌",
-                fallbackGradient: "from-emerald-400 via-teal-500 to-green-600",
-                fallbackSub: "圖片已設定。下載到本機與圖片放在一起即可載入！"
-            }
-        };
-
-        let currentWarmUpId = 1;
-
-        function handleImageSuccess(imgEl) {
-            imgEl.classList.remove('opacity-0');
-            imgEl.classList.add('opacity-100');
-            document.getElementById('warmup-q-fallback').style.display = 'none';
-        }
-
-        function handleImageError(imgEl) {
-            imgEl.style.display = 'none';
-            const fallback = document.getElementById('warmup-q-fallback');
-            fallback.style.display = 'flex';
-            
-            const scenario = warmUpScenarios[currentWarmUpId];
-            document.getElementById('fallback-icon').innerHTML = scenario.fallbackIcon;
-            document.getElementById('fallback-title-text').innerText = scenario.fallbackTitle;
-            document.getElementById('fallback-sub-text').innerText = scenario.fallbackSub;
-            
-            fallback.className = `absolute inset-0 z-0 flex flex-col items-center justify-center p-6 text-center text-white fallback-gradient`;
-        }
-
-        function switchWarmUp(id) {
-            currentWarmUpId = id;
-            isAnswerRevealed = false; // 切換題目時重置解答狀態
-
-            const scenario = warmUpScenarios[id];
-            
-            document.querySelectorAll('.warmup-btn').forEach((btn, idx) => {
-                if (idx + 1 === id) {
-                    btn.className = "warmup-btn text-left p-3 rounded-xl border-l-4 border-2 transition-all bg-white border-l-red-500 border-rose-500 flex items-center gap-3 shadow-md";
-                } else {
-                    const colors = ["border-l-red-500", "border-l-sky-400", "border-l-purple-500", "border-l-orange-500", "border-l-emerald-500"];
-                    btn.className = `warmup-btn text-left p-3 rounded-xl border-l-4 border transition-all bg-white ${colors[idx]} border-slate-100 hover:border-slate-300 flex items-center gap-3 shadow-sm`;
-                }
-            });
-
-            const imgEl = document.getElementById('warmup-q-img');
-            imgEl.style.display = 'block';
-            imgEl.className = "absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-300 opacity-0";
-            imgEl.src = scenario.imgSrc; 
-
-            document.getElementById('warmup-q-title').innerText = scenario.title;
-            document.getElementById('warmup-q-desc').innerText = scenario.desc;
-            document.getElementById('warmup-q-hint').innerText = scenario.hint;
-            document.getElementById('warmup-q-scaffold').innerHTML = scenario.scaffold;
-            document.getElementById('warmup-q-badge').innerText = scenario.roleBadge;
-
-            // 重置按鈕狀態
-            const btnReveal = document.getElementById('btn-reveal-answer');
-            btnReveal.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-yellow-400"></i> 模擬揭曉偵探真相 (讓台下學生對齊句型)`;
-            btnReveal.className = "w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl transition-all shadow-md";
-            
-            if (id === 1) {
-                btnReveal.classList.add('hidden');
-            } else {
-                btnReveal.classList.remove('hidden');
-            }
-        }
-
-        // 揭曉真相開關按鈕 (Toggle 功能)
-        function toggleWarmUpAnswer() {
-            const scenario = warmUpScenarios[currentWarmUpId];
-            const btn = document.getElementById('btn-reveal-answer');
-            
-            if (!isAnswerRevealed) {
-                // 變成揭曉狀態
-                document.getElementById('warmup-q-scaffold').innerHTML = scenario.reveal;
-                btn.innerHTML = `<i class="fa-solid fa-eye-slash mr-1.5 text-slate-300"></i> 隱藏偵探真相 (恢復克漏字)`;
-                btn.className = "w-full bg-slate-600 hover:bg-slate-500 text-white font-extrabold text-xs py-2.5 rounded-xl transition-all shadow-md";
-                isAnswerRevealed = true;
-            } else {
-                // 變回克漏字狀態
-                document.getElementById('warmup-q-scaffold').innerHTML = scenario.scaffold;
-                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-yellow-400"></i> 模擬揭曉偵探真相 (讓台下學生對齊句型)`;
-                btn.className = "w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl transition-all shadow-md";
-                isAnswerRevealed = false;
-            }
-        }
-
-        // 當小版 QR Code 載入失敗時的處理
-        function handleQrError(img) {
-            img.style.display = 'none';
-            document.getElementById('qr-code-fallback').classList.remove('hidden');
-        }
-
-        // 當放大版 QR Code 載入失敗時的處理
-        function handleLargeQrError(img) {
-            img.style.display = 'none';
-            document.getElementById('qr-code-large-fallback').classList.remove('hidden');
-        }
-
-        function selectTime(val) {
-            selTime = val;
-            document.querySelectorAll('.time-btn').forEach(btn => {
-                btn.className = btn.innerText === val 
-                    ? "time-btn border-2 border-slate-900 bg-rose-50 text-rose-900 rounded-xl p-3 text-sm font-extrabold text-center transition-all shadow-md"
-                    : "time-btn bg-slate-50 border border-slate-100 rounded-xl p-3 text-sm font-bold text-slate-700 text-center hover:bg-slate-100 transition-all shadow-sm";
-            });
-            assembleSentence();
-        }
-
-        function selectEmo(val, color, zone) {
-            selEmo = val;
-            selColor = color;
-            selZone = zone;
-            document.querySelectorAll('.emo-btn').forEach(btn => {
-                const isSelected = btn.innerText.includes(val.split(' ')[0]);
-                if (isSelected) {
-                    btn.className = "emo-btn border-2 rounded-xl p-3 text-xs font-black text-left flex items-center justify-between transition-all text-white shadow-md";
-                    btn.style.backgroundColor = color;
-                    btn.style.borderColor = color;
-                } else {
-                    let borderLClass = "border-l-blue-400";
-                    if (btn.innerText.includes("生氣")) borderLClass = "border-l-red-500";
-                    if (btn.innerText.includes("興奮")) borderLClass = "border-l-amber-400";
-                    
-                    btn.className = `emo-btn bg-slate-50 border-l-4 ${borderLClass} border border-slate-100 rounded-xl p-3 text-xs font-black text-slate-700 hover:bg-slate-100 transition-all text-left flex items-center justify-between shadow-sm`;
-                    btn.style.backgroundColor = '';
-                    btn.style.borderColor = '';
-                }
-            });
-            assembleSentence();
-        }
-
-        function selectReason(val) {
-            selReason = val;
-            document.querySelectorAll('.reason-btn').forEach(btn => {
-                const match = btn.innerText.trim().includes(val.trim());
-                btn.className = match
-                    ? "reason-btn border-2 border-slate-900 bg-rose-50 text-rose-950 rounded-xl p-3.5 text-xs font-extrabold text-left transition-all leading-relaxed shadow-md"
-                    : "reason-btn bg-slate-50 border border-slate-100 rounded-xl p-3.5 text-xs font-bold text-slate-700 text-left hover:bg-slate-100 transition-all leading-relaxed shadow-sm";
-            });
-            assembleSentence();
-        }
-
-        function assembleSentence() {
-            if (!selTime || !selEmo || !selReason) {
-                return;
-            }
-            const card = document.getElementById('assembled-scaffold');
-            const data = cardToolboxData[selEmo];
-            
-            card.innerHTML = `
-                <div class="space-y-4 font-bold text-slate-800 text-sm md:text-base leading-relaxed text-left animate-fade-in">
-                    <!-- 頭部象限特色卡 -->
-                    <div class="p-4 bg-rose-50 border border-rose-100 rounded-2xl flex items-center gap-3 shadow-sm">
-                        <span class="text-4xl">${data.icon}</span>
-                        <div>
-                            <span class="block text-xs font-black text-rose-600">${selZone} ✖ 同步工具箱狀態</span>
-                            <span class="block text-base text-slate-800 font-black">${selEmo}</span>
-                        </div>
-                    </div>
-
-                    <!-- 鷹架拼裝主要發言區 -->
-                    <div class="border-l-4 border-rose-500 pl-4 bg-slate-50/50 p-4 rounded-r-2xl space-y-4 shadow-inner">
-                        <p class="text-slate-800 text-lg md:text-xl leading-relaxed font-black">
-                            「大家好，我是今天分享的圍圈夥伴。<br>
-                            我在 <strong class="underline decoration-wavy decoration-rose-400 underline-offset-4" style="color: ${selColor}">${selTime}</strong> 感到 <strong class="underline decoration-wavy decoration-rose-400 underline-offset-4" style="color: ${selColor}">${selEmo}</strong>。<br>
-                            因為 <strong class="underline decoration-wavy decoration-rose-400 underline-offset-4" style="color: ${selColor}">${selReason}</strong>。」
-                        </p>
-                        
-                        <div class="border-t border-dashed border-slate-200 pt-3 space-y-3">
-                            <p class="text-sm text-slate-600 font-bold leading-relaxed">
-                                <span class="inline-block px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-xs font-black mr-2">🫀 身體感覺</span>
-                                我當時感覺 <strong class="text-slate-800">${data.body}</strong>...
-                            </p>
-                            <p class="text-sm text-slate-600 font-bold leading-relaxed">
-                                <span class="inline-block px-2 py-0.5 bg-purple-50 text-purple-600 rounded text-xs font-black mr-2">💭 內心 OS</span>
-                                當時心裡正想著：<em class="text-slate-700 font-normal">${data.os}</em>
-                            </p>
-                            <p class="text-xs md:text-sm text-emerald-800 font-bold leading-relaxed bg-emerald-50/50 p-3 rounded-xl border border-emerald-100/50 shadow-sm">
-                                <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-xs font-black mr-2">🛡 馴龍妙計</span>
-                                引導提示：${data.advice}
-                            </p>
-                        </div>
-                    </div>
-
-                    <p class="text-xs text-slate-400 text-center font-bold mt-1">
-                        （謝謝大家聽我分享，請手拿<strong>發言小貓🐱</strong>的人往下傳）
-                    </p>
-                </div>
-            `;
-        }
-
-        const memberTasks = {
-            '沛妤容辰': '<strong>🎙️ 主帶領者 (沛妤、容辰)：</strong><br>負責掌控現場圍圈主要大流程（安全入圈、暖身表情大偵探引導、代表情緒卡對話引導、收尾出場券）。現場必須實踐「席地而坐、水平視角、沉穩摘要」的教師高度同理姿態，溫慢地接住每一位發言學生的情緒，遇到爆料隱私或沉默，用溫穩語音引導。',
-            '依玲': '<strong>🛡️ 協同帶領者 / 危機處理員 (依玲)：</strong><br>坐在圍圈成員中協助主帶領者維持秩序、傳遞核心道具「發言小貓玩偶」。當台上同學遇到沉默不開口時，依玲扮演溫柔引導或首位示範的暗樁角色；有人偏題時適時用溫和手勢拉回，在第一時間幫沛妤、容辰緩解和接住學生。',
-            '錦庭': '<strong>✏️ 教案架構與提問設計 (錦庭)：</strong><br>主筆整套 SEL 實作教案與發問引導設計（包含這星期最能代表你的卡片對話）。坐在外圈，專注觀察現場提問品質是否符合「安全、具體、開放」三大核心原則，確認問題不會傷人、不會引發公審、認知負荷在合理範圍。',
-            '嫣庭': '<strong>🎨 媒材與鷹架準備 (嫣庭)：</strong><br>負責精心製作與準備當天圍圈現場需要的所有視覺輔導工具。包含：三大入場契約板書、線上情緒卡道具、發言小貓玩偶。並在沛妤、容辰提出相應階段時，即時在台上亮出對應的句型鷹架，是主引導者最安心的後盾。',
-            '宜慧': '<strong>📋 紀錄與統整 (宜慧)：</strong><br>負責彙整整組的現場反思紀錄。當圍圈實作進行時，詳細記錄外圈觀察同學回饋的亮點（提問深度、教師姿態）以及李志蓮教授講評的核心精華，並將其納入期末報告的最終教案修正紀錄中。',
-            '全體': '<strong>🔥 第一組全體：</strong><br>沛妤、容辰、依玲、錦庭、嫣庭、宜慧全體組員合力作戰！大家在 6/10 實作發表中各有專攻、默契配合。這不是一場個人秀，而是一場用心理安全感、同理心、團隊支持力共同架構而成的 SEL 圍圈示範發表！加油，我們一定拿第一！💪💖'
-        };
-
-        function highlightTask(member) {
-            document.querySelectorAll('.mem-btn').forEach((btn, idx) => {
-                const btnId = btn.id;
-                if (btnId === 'btn-mem-6') {
-                    btn.className = "mem-btn bg-slate-900 border border-slate-800 text-white font-bold p-3.5 rounded-xl text-sm hover:bg-slate-800 transition-all text-center";
-                } else {
-                    btn.className = "mem-btn bg-white border border-slate-200 text-slate-800 font-bold p-3.5 rounded-xl text-sm hover:bg-slate-50 transition-all text-center";
-                }
-            });
-
-            const mapping = { '沛妤容辰': 'btn-mem-1', '依玲': 'btn-mem-2', '錦庭': 'btn-mem-3', '嫣庭': 'btn-mem-4', '宜慧': 'btn-mem-5', '全體': 'btn-mem-6' };
-            const activeBtn = document.getElementById(mapping[member]);
-            if (member === '全體') {
-                activeBtn.className = "mem-btn bg-rose-600 border-2 border-rose-500 text-white font-bold p-3.5 rounded-xl text-sm transition-all text-center";
-            } else {
-                activeBtn.className = "mem-btn bg-rose-50 border-2 border-rose-500 text-rose-700 font-bold p-3.5 rounded-xl text-sm transition-all text-center";
-            }
-
-            document.getElementById('member-task-desc').innerHTML = `
-                <div class="text-left text-slate-700 leading-relaxed space-y-3 text-sm md:text-base animate-fade-in">
-                    ${memberTasks[member]}
-                </div>
-            `;
-        }
-
-        function initDrawerNav() {
-            const nav = document.getElementById('drawer-nav');
-            const slideTitles = [
-                "1. 期末實作封面大標",
-                "2. 什麼是圍圈？讓每個人被看見",
-                "3. 四大學習目標",
-                "4. 圍圈三大安全契約",
-                "5. 圍圈活動流程",
-                "6. 暖身：情緒大偵探",
-                "7. 核心：線上卡片與發言鷹架",
-                "8. 終點：收束與出場券",
-                "9. 實作現場求生指南",
-                "10. 一組實作小組任務分配",
-                "11. 溫馨尾聲與致謝"
-            ];
-
-            nav.innerHTML = '';
-            slideTitles.forEach((title, idx) => {
-                nav.innerHTML += `
-                    <button onclick="jumpToSlide(${idx + 1})" class="nav-item w-full text-left p-3 rounded-xl text-sm text-slate-400 hover:bg-slate-800 hover:text-white transition-all flex items-center justify-between">
-                        <span>${title}</span>
-                        <i class="fa-solid fa-angle-right text-xs opacity-55"></i>
-                    </button>
-                `;
-            });
-        }
-
-        // 綁定鍵盤左右控制與空白鍵
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === 'Space') {
-                e.preventDefault();
-                nextSlide();
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                prevSlide();
-            }
-        });
-
-        // 行動裝置 Swipe 手勢
-        let touchstartX = 0;
-        let touchendX = 0;
-
-        const swipeZone = document.getElementById('swipe-zone');
-        swipeZone.addEventListener('touchstart', e => {
-            touchstartX = e.changedTouches[0].screenX;
-        });
-
-        swipeZone.addEventListener('touchend', e => {
-            touchendX = e.changedTouches[0].screenX;
-            handleGesture();
-        });
-
-        function handleGesture() {
-            if (touchendX < touchstartX - 50) {
-                nextSlide(); 
-            }
-            if (touchendX > touchstartX + 50) {
-                prevSlide(); 
-            }
-        }
-
-        window.addEventListener('resize', adjustSlideScale);
-
-        // 網頁載入時初始化
-        window.onload = function () {
-            initDrawerNav();
-            updateSlide();
-            adjustSlideScale();
-            highlightTask('全體');
-            switchWarmUp(1);
-            
-            // 預載教師示範初值：下課走廊上、生氣(憤怒噴火龍)、樂高被拆
-            selectTime('下課走廊上');
-            selectEmo('生氣 (憤怒的噴火龍)', '#ef233c', '🔴 紅色區 (高能量・不舒服)');
-            selectReason('同學不問過我，就直接把我的樂高拆掉拿走');
-        }
-    </script>
+    <button class="bigbtn pop" style="background:${g.color}" onclick="toggleProjector('${g.id}')">📺 投影到大螢幕給全班看</button>
+  </div>`;
+}
+function openCard(id){
+  const g=GUESTS.find(x=>x.id===id), b=document.getElementById('card-body');
+  b.innerHTML=cardHTML(g); b.classList.remove('door'); void b.offsetWidth; b.classList.add('door');
+  document.getElementById('card-modal').classList.add('show'); document.body.style.overflow='hidden';
+}
+function closeCard(){ document.getElementById('card-modal').classList.remove('show'); document.body.style.overflow=''; }
+function projHTML(g){
+  return `<div style="text-align:center">
+    <img class="pimg" src="${g.img}" alt="${g.mascot}">
+    <div style="margin-top:24px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap">
+      <span class="pname" style="color:${g.color}">${g.name}</span>
+      <span style="font-size:26px;font-weight:800;color:rgba(255,255,255,.7);padding-bottom:8px">${g.emoji} ${g.mascot}</span>
+    </div>
+    <div class="pchips">${g.body.map(b=>`<span>${b[0]} ${b[1]}</span>`).join('')}</div>
+    <div class="ptip">💪 ${g.tip}</div>
+  </div>`;
+}
+function toggleProjector(id){
+  const p=document.getElementById('projector'), opening=!p.classList.contains('show');
+  if(opening){
+    if(typeof id==='string') projIndex=GUESTS.findIndex(g=>g.id===id);
+    document.getElementById('projector-body').innerHTML=projHTML(GUESTS[projIndex]);
+    p.classList.add('show'); closeCard(); document.body.style.overflow='hidden';
+  } else { p.classList.remove('show'); document.body.style.overflow=''; }
+}
+function projNav(d){ projIndex=(projIndex+d+GUESTS.length)%GUESTS.length; document.getElementById('projector-body').innerHTML=projHTML(GUESTS[projIndex]); }
+function buildPrint(){
+  document.getElementById('print-sheet').innerHTML=`
+   <div style="text-align:center;margin-bottom:8px">
+     <div style="font-size:20px;font-weight:900;color:#43352B">情緒小客人・實體小卡</div>
+     <div style="font-size:12px;color:#8a7766;font-weight:700">真實之眼－看到自己的心 ｜ 沿虛線剪下即可使用</div>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6mm">
+   ${GUESTS.map(g=>`
+     <div class="pcard" style="border:2px dashed #bbb;border-radius:14px;overflow:hidden">
+       <div style="height:42mm;position:relative;background:${g.soft}">
+         <img src="${g.img}" style="width:100%;height:100%;object-fit:cover">
+         <div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));color:#fff;padding:6px 10px;display:flex;align-items:flex-end;justify-content:space-between">
+           <span style="font-size:24px;font-weight:900">${g.name}</span><span style="font-size:12px;font-weight:700">${g.emoji} ${g.mascot}</span>
+         </div>
+       </div>
+       <div style="padding:8px 10px;background:#fff">
+         <div style="font-size:12px;font-weight:900;color:${g.color}">👀 我的身體會…</div>
+         <div style="font-size:12px;font-weight:700;margin:2px 0 6px">${g.body.map(b=>b[0]+' '+b[1]).join('　')}</div>
+         <div style="font-size:12px;font-weight:900;color:${g.color}">💪 我可以這樣做</div>
+         <div style="font-size:12px;font-weight:700;line-height:1.5">${g.tip}</div>
+       </div>
+     </div>`).join('')}
+   </div>`;
+}
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closeCard(); const p=document.getElementById('projector'); if(p.classList.contains('show')) toggleProjector(); }
+  if(document.getElementById('projector').classList.contains('show')){
+    if(e.key==='ArrowRight') projNav(1); if(e.key==='ArrowLeft') projNav(-1);
+  }
+});
+window.onload=function(){ filterZone('all'); buildPrint(); };
+</script>
 </body>
 </html>
